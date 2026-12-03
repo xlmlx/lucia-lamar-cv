@@ -35,7 +35,7 @@
   <a class="skip-link" href="#main" data-ui="skipLink">Skip to main content</a>
 
   <div class="page">
-    <aside class="sidebar" aria-label="Profile and contact">
+    <aside class="sidebar" aria-label="Profile and contact" data-ui-label="sidebarLabel">
       <picture class="photo">
         <source id="photo-webp" type="image/webp" srcset="assets/img/photo.webp">
         <img id="photo" src="assets/img/photo.jpg" alt="Portrait photo of Lucia M. Lamar" width="180" height="180" fetchpriority="high">
@@ -47,23 +47,23 @@
       </div>
 
       <section class="side-section" aria-labelledby="h-profile">
-        <h2 id="h-profile" class="side-heading">Profile</h2>
+        <h2 id="h-profile" class="side-heading" data-ui="profileHeading">Profile</h2>
         <p class="profile-text" data-field="profile"></p>
       </section>
 
       <section class="side-section" aria-labelledby="h-contact">
-        <h2 id="h-contact" class="side-heading">Contact</h2>
+        <h2 id="h-contact" class="side-heading" data-ui="contactHeading">Contact</h2>
         <ul class="contact-list" id="contact-list"></ul>
       </section>
 
       <section class="side-section" aria-labelledby="h-languages">
-        <h2 id="h-languages" class="side-heading">Languages</h2>
+        <h2 id="h-languages" class="side-heading" data-ui="languagesHeading">Languages</h2>
         <ul class="side-list" id="languages-list"></ul>
       </section>
 
       <section class="side-section" aria-labelledby="h-skills">
         <details class="side-details" id="skills-details" open>
-          <summary><h2 id="h-skills" class="side-heading">Skills &amp; Platforms</h2></summary>
+          <summary><h2 id="h-skills" class="side-heading" data-ui="skillsHeading">Skills &amp; Platforms</h2></summary>
           <div id="skills-list"></div>
         </details>
       </section>
@@ -73,7 +73,9 @@
       <header class="main-header">
         <h1 class="name" data-field="name">Lucia M. Lamar</h1>
         <div class="actions" id="actions"></div>
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Language"></div>
       </header>
+      <p class="draft-notice" id="draft-notice" role="note" hidden></p>
 
       <nav class="section-nav" id="section-nav" aria-label="Sections">
         <ul id="section-nav-list"></ul>
@@ -137,11 +139,24 @@
       <section class="cv-section extra" id="ask" data-nav aria-labelledby="h-ask">
         <h2 id="h-ask" class="section-heading" data-section-title="ask">Ask about Lucia</h2>
         <p class="section-intro" id="ask-intro"></p>
-        <div class="ask-chips" id="ask-chips" role="group" aria-label="Questions"></div>
+        <div class="ask-chips" id="ask-chips" role="group" aria-label="Questions" data-ui-label="questionsLabel"></div>
         <div class="ask-answer" id="ask-answer" aria-live="polite" hidden></div>
       </section>
 
+      <section class="cv-section extra" id="devin" data-nav aria-labelledby="h-devin">
+        <h2 id="h-devin" class="section-heading" data-section-title="devin">Built with Devin</h2>
+        <p class="devin-intro" id="devin-intro"></p>
+        <ol class="timeline" id="devin-steps"></ol>
+        <ul class="devin-links" id="devin-links"></ul>
+        <h3 class="sub-heading" id="devin-learned-title">What I learned</h3>
+        <ul class="bullets" id="devin-learned"></ul>
+      </section>
+
       <footer class="site-footer">
+        <details class="glossary" id="glossary">
+          <summary data-ui="glossaryTitle">Glossary of abbreviations</summary>
+          <dl id="glossary-list"></dl>
+        </details>
         <p data-ui="footer">No cookies, no tracking, no third-party scripts.</p>
       </footer>
     </main>
@@ -153,9 +168,9 @@
       <div class="palette-input-row">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3a7 7 0 0 1 5.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
         <input type="text" id="palette-input" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type to search sections and roles…">
-        <button type="button" class="palette-close" id="palette-close" aria-label="Close search"><kbd class="kbd">Esc</kbd></button>
+        <button type="button" class="palette-close" id="palette-close" aria-label="Close search" data-ui-label="closeSearch"><kbd class="kbd">Esc</kbd></button>
       </div>
-      <ul class="palette-list" id="palette-list" role="listbox" aria-label="Results"></ul>
+      <ul class="palette-list" id="palette-list" role="listbox" aria-label="Results" data-ui-label="results"></ul>
       <p class="palette-hint" id="palette-hint">Use ↑ ↓ to move, Enter to open, Esc to close</p>
     </div>
   </dialog>

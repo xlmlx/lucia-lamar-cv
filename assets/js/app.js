@@ -2,8 +2,28 @@
 (function () {
   "use strict";
 
-  var C = window.CV_CONTENT && window.CV_CONTENT.en;
-  if (!C) return;
+  var ALL = window.CV_CONTENT || {};
+  if (!ALL.en) return;
+  var LANGS = Object.keys(ALL);
+  var langParam = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
+  var LANG = langParam && ALL[langParam] ? langParam : "en";
+
+  /* Missing translations fall back to English; lists are matched by position. */
+  function merge(base, over) {
+    if (over === undefined) return base;
+    if (Array.isArray(base) && Array.isArray(over)) {
+      return base.map(function (b, i) { return merge(b, over[i]); });
+    }
+    if (base && over && typeof base === "object" && typeof over === "object" && !Array.isArray(over)) {
+      var out = {}, k;
+      for (k in base) out[k] = merge(base[k], over[k]);
+      for (k in over) if (!(k in base)) out[k] = over[k];
+      return out;
+    }
+    return over;
+  }
+  var C = LANG === "en" ? ALL.en : merge(ALL.en, ALL[LANG]);
+  document.documentElement.lang = LANG;
   var UI = C.ui || {};
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -24,6 +44,19 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
   }
+  var GLOSSARY = C.glossary || null;
+  var termRe = GLOSSARY ? new RegExp("\\b(" + Object.keys(GLOSSARY).join("|") + ")(s?)\\b", "g") : null;
+  var tipCount = 0;
+  /* Escaped text with glossary abbreviations turned into accessible tooltips */
+  function terms(s) {
+    var html = esc(s);
+    if (!termRe) return html;
+    return html.replace(termRe, function (m, abbr, plural) {
+      var id = "tip-" + (++tipCount);
+      return '<span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-describedby="' + id + '">' + abbr + plural + "</button>" +
+        '<span class="term-tip" role="tooltip" id="' + id + '">' + esc(GLOSSARY[abbr]) + "</span></span>";
+    });
+  }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function linkedinUrl() { return "https://www." + C.contact.linkedin.replace(/^https?:\/\/(www\.)?/, ""); }
@@ -37,6 +70,10 @@
   $$("[data-ui]").forEach(function (el) {
     var v = UI[el.getAttribute("data-ui")];
     if (typeof v === "string") el.textContent = v;
+  });
+  $$("[data-ui-label]").forEach(function (el) {
+    var v = UI[el.getAttribute("data-ui-label")];
+    if (typeof v === "string") el.setAttribute("aria-label", v);
   });
   $$("[data-section-title]").forEach(function (el) {
     var v = C.sections && C.sections[el.getAttribute("data-section-title")];
@@ -105,7 +142,7 @@
 
   /* ---------- Key numbers ---------- */
   function formatNumber(n, decimals) {
-    return n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    return n.toLocaleString(C.locale || "en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
   var numbersList = $("#numbers-list");
   if (numbersList && C.keyNumbers) {
@@ -151,7 +188,7 @@
   /* ---------- Experience (expand / collapse) ---------- */
   $("#experience-list").innerHTML = C.experience.map(function (r, i) {
     var open = i === 0;
-    return '<article class="role' + (open ? " open" : "") + '" id="role-' + esc(r.id) + '">' +
+    return '<article class="role' + (open ? " open settled" : "") + '" id="role-' + esc(r.id) + '">' +
       '<p class="role-meta"><span>' + esc(r.dates) + "</span><span>" + esc(r.location) + "</span></p>" +
       '<div class="role-body">' +
         '<h3 class="role-title"><button type="button" class="role-toggle" aria-expanded="' + open + '" aria-controls="panel-' + esc(r.id) + '">' +
@@ -159,10 +196,10 @@
           '<span class="chevron">' + icon("chevron") + "</span>" +
         "</button></h3>" +
         '<p class="role-company">' + esc(r.company) + " | " + esc(r.industry) +
-          '<span class="role-count" aria-hidden="true">· ' + r.bullets.length + " highlights</span></p>" +
+          '<span class="role-count" aria-hidden="true">· ' + r.bullets.length + " " + esc(t("highlights", "highlights")) + "</span></p>" +
         '<div class="role-panel" id="panel-' + esc(r.id) + '"><div class="role-panel-inner">' +
           '<ul class="bullets">' + r.bullets.map(function (b) {
-            return '<li data-tags="' + esc((b.tags || []).join(" ")) + '">' + esc(b.text) + "</li>";
+            return '<li data-tags="' + esc((b.tags || []).join(" ")) + '">' + terms(b.text) + "</li>";
           }).join("") + "</ul>" +
         "</div></div>" +
       "</div></article>";
@@ -171,6 +208,9 @@
   var expandAllBtn = $("#expand-all");
   function setRole(role, open) {
     role.classList.toggle("open", open);
+    clearTimeout(role._settle);
+    if (!open) role.classList.remove("settled");
+    else role._settle = setTimeout(function () { role.classList.add("settled"); }, reduceMotion.matches ? 0 : 260);
     $(".role-toggle", role).setAttribute("aria-expanded", String(open));
   }
   function syncExpandAll() {
@@ -264,7 +304,7 @@
       }).join("") + "</div>" +
       plan.tabs.map(function (tab, i) {
         return '<div class="tab-panel" role="tabpanel" id="tabpanel-' + i + '" aria-labelledby="tab-' + i + '" tabindex="0"' + (i === 0 ? "" : " hidden") + ">" +
-          '<ul class="bullets">' + tab.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>";
+          '<ul class="bullets">' + tab.points.map(function (p) { return "<li>" + terms(p) + "</li>"; }).join("") + "</ul></div>";
       }).join("");
     var tabs = $$(".tab", tabsEl), panels = $$(".tab-panel", tabsEl);
     function selectTab(i, focus) {
@@ -305,8 +345,10 @@
       { key: "costPerOpp", fmt: eur, lowerIsBetter: true }
     ];
     var metric = "pipeline";
-    var nf = function (v, d) { return v.toLocaleString("en-GB", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); };
-    function eur(v, d) { return isFinite(v) ? "€" + nf(v, d) : "–"; }
+    var nf = function (v, d) { return v.toLocaleString(C.locale || "en-US", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); };
+    function eur(v, d) {
+      return isFinite(v) ? v.toLocaleString(C.locale || "en-US", { style: "currency", currency: "EUR", minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }) : "–";
+    }
     function calc(f) {
       var target = f.attendees * f.targetPct / 100;
       var opps = target * f.oppPct / 100;
@@ -407,10 +449,93 @@
       answerEl.hidden = false;
       answerEl.innerHTML =
         '<p class="ask-q">' + esc(q.q) + (q.draft ? ' <span class="draft-badge">' + esc(t("draft", "Draft")) + "</span>" : "") + "</p>" +
-        '<p class="ask-a">' + esc(q.a) + "</p>" +
+        '<p class="ask-a">' + terms(q.a) + "</p>" +
         (q.link ? '<p><a class="text-link" href="' + esc(q.link.href) + '">' + esc(q.link.label) + " →</a></p>" : "");
       answerEl.classList.remove("flash"); void answerEl.offsetWidth; answerEl.classList.add("flash");
     });
+  }
+
+  /* ---------- Built with Devin ---------- */
+  var dv = C.devin;
+  if (dv && $("#devin-steps")) {
+    $("#devin-intro").textContent = dv.intro;
+    $("#devin-steps").innerHTML = dv.steps.map(function (st, i) {
+      return '<li class="step"><span class="step-num" aria-hidden="true">' + (i + 1) + "</span>" +
+        '<div><h3 class="step-title">' + esc(st.title) + "</h3><p>" + esc(st.text) + "</p></div></li>";
+    }).join("");
+    $("#devin-links").innerHTML = dv.links.map(function (l) {
+      return "<li>" + (l.url
+        ? '<a class="text-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + " →</a>"
+        : '<span class="link-placeholder">' + esc(l.label) + ": " + esc(dv.linkPlaceholder) + "</span>") + "</li>";
+    }).join("");
+    $("#devin-learned-title").innerHTML = esc(dv.learnedTitle) +
+      (dv.learnedDraft ? ' <span class="draft-badge">' + esc(t("draft", "Draft")) + "</span>" : "");
+    $("#devin-learned").innerHTML = dv.learned.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+  }
+
+  /* ---------- Glossary list (footer) ---------- */
+  if (GLOSSARY && $("#glossary-list")) {
+    $("#glossary-list").innerHTML = Object.keys(GLOSSARY).map(function (k) {
+      return "<div><dt>" + esc(k) + "</dt><dd>" + esc(GLOSSARY[k]) + "</dd></div>";
+    }).join("");
+  }
+
+  /* ---------- Glossary tooltips ---------- */
+  function placeTip(term) {
+    var tip = $(".term-tip", term);
+    if (!tip) return;
+    tip.style.setProperty("--shift", "0px");
+    var r = tip.getBoundingClientRect(), pad = 8, shift = 0, vw = document.documentElement.clientWidth;
+    if (r.left < pad) shift = pad - r.left;
+    else if (r.right > vw - pad) shift = vw - pad - r.right;
+    tip.style.setProperty("--shift", shift + "px");
+  }
+  function closeTips(except) {
+    $$(".term.pinned").forEach(function (x) {
+      if (x !== except) { x.classList.remove("pinned"); $(".term-btn", x).setAttribute("aria-expanded", "false"); }
+    });
+  }
+  document.addEventListener("mouseover", function (e) {
+    var term = e.target.closest && e.target.closest(".term");
+    if (term) { term.classList.remove("dismissed"); placeTip(term); }
+  });
+  document.addEventListener("focusin", function (e) {
+    var term = e.target.closest && e.target.closest(".term");
+    if (term) { term.classList.remove("dismissed"); placeTip(term); }
+  });
+  document.addEventListener("focusout", function (e) {
+    var term = e.target.closest && e.target.closest(".term");
+    if (term && !term.contains(e.relatedTarget)) { term.classList.remove("pinned"); $(".term-btn", term).setAttribute("aria-expanded", "false"); }
+  });
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".term-btn");
+    if (!btn) { closeTips(); return; }
+    var term = btn.parentNode, on = !term.classList.contains("pinned");
+    closeTips(term);
+    term.classList.toggle("pinned", on);
+    term.classList.remove("dismissed");
+    btn.setAttribute("aria-expanded", String(on));
+    placeTip(term);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    $$(".term").forEach(function (x) { x.classList.add("dismissed"); });
+    closeTips();
+  });
+
+  /* ---------- Language switch ---------- */
+  if (LANGS.length > 1 && $("#lang-switch")) {
+    var sw = $("#lang-switch");
+    sw.setAttribute("aria-label", t("langLabel", "Language"));
+    sw.innerHTML = LANGS.map(function (l) {
+      var href = l === "en" ? location.pathname : location.pathname + "?lang=" + l;
+      return '<a href="' + esc(href) + '" hreflang="' + l + '" lang="' + l + '"' + (l === LANG ? ' aria-current="true"' : "") + ">" + l.toUpperCase() + "</a>";
+    }).join("");
+  } else if ($("#lang-switch")) $("#lang-switch").remove();
+  if (UI.draftNotice) {
+    var dn = $("#draft-notice");
+    dn.textContent = UI.draftNotice;
+    dn.hidden = false;
   }
 
   /* ---------- Jump to a section or role ---------- */
