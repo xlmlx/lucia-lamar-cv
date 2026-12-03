@@ -37,6 +37,19 @@ You never need to "redeploy" by hand. Saving (committing) a change to the `main`
 - To add a bullet point, copy an existing bullet line (including the comma at the end) and change the text.
 - Each bullet has `tags`. They connect the bullet to the skill filter buttons. Allowed tags: `field`, `partner`, `abm`, `exec`, `events`, `pipeline`, `ai`. Use `tags: []` for no tags.
 
+**Where to find each part in `content.js`:**
+
+| What you see on the site | Look for this in `content.js` |
+| --- | --- |
+| Key number cards | `keyNumbers` |
+| Skill filter buttons | `skillFilters` |
+| Day-one plan tabs and the note above them | `plan` |
+| ROI calculator example numbers and labels | `roi` (change the numbers under `formats`) |
+| "Ask about Lucia" questions and answers | `ask` |
+| Short names in the top menu | `navLabels` |
+
+**Your "Why Cognition?" answer is a placeholder.** In `ask`, find `q: "Why Cognition?"`, rewrite the text after `a:`, then change `draft: true` to `draft: false` to remove the yellow "Draft" label.
+
 **If the page goes blank after an edit**, a quotation mark or comma is most likely missing. Open the file's **History** on github.com and compare it with the last version that worked, or undo your last change.
 
 ---

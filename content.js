@@ -48,6 +48,7 @@ window.CV_CONTENT = {
       filterStatus: "{n} matching bullets highlighted",
       filterNone: "Filter cleared",
       seeRole: "See role",
+      draft: "Draft",
       footer: "No cookies, no tracking, no third-party scripts."
     },
 
@@ -55,7 +56,17 @@ window.CV_CONTENT = {
     sections: {
       numbers: "Key numbers",
       experience: "Experience",
-      education: "Education"
+      education: "Education",
+      plan: "My day-one plan for DACH and Central Europe",
+      roi: "Field marketing ROI calculator",
+      ask: "Ask about Lucia"
+    },
+
+    // Short names for the sticky menu (when the heading is long).
+    navLabels: {
+      plan: "Day-one plan",
+      roi: "ROI calculator",
+      ask: "Ask about Lucia"
     },
 
     // Animated numbers. "role" must match an experience "id" below.
@@ -190,6 +201,110 @@ window.CV_CONTENT = {
         ]
       }
     ],
+
+    // "My day-one plan" section (four tabs).
+    plan: {
+      note: "Draft framework to adapt with Sales and GTM Operations. Contains no Cognition data.",
+      tabs: [
+        {
+          label: "Where to show up (and where not)",
+          points: [
+            "Score every event on senior engineering and IT leader density, concentration of Sales-prioritized accounts, cost per qualified opportunity, partner co-host potential, and Sales follow-up capacity.",
+            "Favor executive dinners and roundtables, curated engineering-leader events, partner co-hosted workshops, and a few flagship conferences.",
+            "Say no to broad events where target accounts are not present."
+          ]
+        },
+        {
+          label: "Priority accounts with Sales",
+          points: [
+            "Agree a named-account list and tiers with Sales.",
+            "For each account, a short plan covering who to reach, which format, and which proof point.",
+            "Build an executive program around those accounts."
+          ]
+        },
+        {
+          label: "Partners and co-selling",
+          points: [
+            "Map regional system integrators, consultancies, and cloud and marketplace partners.",
+            "Choose two or three for joint programs.",
+            "Provide an enablement kit and campaign-in-a-box for partners."
+          ]
+        },
+        {
+          label: "Measure and reallocate",
+          points: [
+            "Set a baseline with GTM Operations: sourced and influenced pipeline, cost per opportunity, and ROI by event type.",
+            "Review monthly with Sales.",
+            "Reallocate budget quarterly to what works."
+          ]
+        }
+      ]
+    },
+
+    // ROI calculator. Change the example numbers under "formats".
+    roi: {
+      banner: "Illustrative model with example numbers. Not Cognition data.",
+      intro: "Change any number to see how event formats compare. Everything is calculated in your browser.",
+      inputs: {
+        cost: "Event cost (EUR)",
+        attendees: "Total attendees",
+        targetPct: "% of attendees from target accounts",
+        oppPct: "% of those who become qualified opportunities",
+        oppValue: "Average opportunity value (EUR)"
+      },
+      outputs: {
+        targetAttendees: "Target-account attendees",
+        opps: "Expected qualified opportunities",
+        pipeline: "Expected pipeline",
+        pipelinePerEur: "Pipeline per EUR spent",
+        costPerOpp: "Cost per opportunity"
+      },
+      chartTitle: "Compare formats",
+      chartMetricLabel: "Show:",
+      reset: "Reset example numbers",
+      formats: [
+        { name: "Executive dinner", cost: 12000, attendees: 20, targetPct: 80, oppPct: 25, oppValue: 80000 },
+        { name: "Partner workshop", cost: 8000, attendees: 40, targetPct: 50, oppPct: 15, oppValue: 60000 },
+        { name: "Large conference booth", cost: 60000, attendees: 600, targetPct: 15, oppPct: 5, oppValue: 70000 }
+      ]
+    },
+
+    // "Ask about Lucia" quick answers. Only facts from the CV.
+    // Set draft: false once you have edited an answer marked as draft.
+    ask: {
+      intro: "Pick a question. Answers are based only on my CV.",
+      questions: [
+        {
+          q: "What has she built from scratch?",
+          a: "At Velo3D, Lucia was hired as the first and only EMEA marketer for a Silicon Valley deep-tech startup expanding into Europe. She built the regional marketing function and market presence from the ground up: marketing-generated pipeline grew 3.5x, and Marketing's contribution to revenue grew from 0% to approximately 40%.",
+          link: { href: "#role-velo3d", label: "See the Velo3D role" }
+        },
+        {
+          q: "How does she work with partners?",
+          a: "Partner marketing runs through her career. At Google Cloud she supported regional system integrator partners across EMEA, where a six-month IDG Cloud Hub campaign generated 1000+ SQLs, and she supported MDF planning and campaign-in-a-box assets for partner-led execution. At Microsoft she owned the Azure Sphere Train-the-Trainer program, grew partner channels and co-selling, and got partner solutions into Microsoft's One Commercial Partner catalog.",
+          link: { href: "#role-google", label: "See the Google Cloud role" }
+        },
+        {
+          q: "How does she work with Sales?",
+          a: "She translates sales priorities into integrated programs that generate pipeline. At Qualtrics she aligns DACH and EMEA field programs with regional sales priorities and pipeline goals, runs executive roundtables and dinners for top priority accounts in partnership with Sales, and presents pipeline performance, insights, and recommendations in the bi-weekly DACH Pipeline Council and QBRs.",
+          link: { href: "#role-qualtrics", label: "See the Qualtrics role" }
+        },
+        {
+          q: "How does she use AI?",
+          a: "At Qualtrics she uses generative AI to expand execution capacity, independently building internal event resources and landing pages, sales enablement materials, content, and messaging validation. This website is another example: she described it in plain English, and Devin built it."
+        },
+        {
+          q: "What would she ship first in DACH?",
+          a: "Her draft day-one plan has four parts: decide where to show up (and where not) by scoring events on senior engineering and IT leader density, priority accounts, cost per qualified opportunity, partner co-host potential, and Sales follow-up capacity; agree a named-account list and tiers with Sales; choose two or three partners for joint programs; and set a measurement baseline with GTM Operations, reviewed monthly with Sales.",
+          link: { href: "#plan", label: "See the day-one plan" }
+        },
+        {
+          q: "Why Cognition?",
+          draft: true,
+          a: "I want to market an autonomous engineering agent to senior engineering leaders. I have marketed technical products to engineers at Microsoft, Google Cloud, and Velo3D, and I want to build a field function from scratch in DACH."
+        }
+      ]
+    },
 
     education: [
       {
