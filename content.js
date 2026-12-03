@@ -270,7 +270,11 @@ window.CV_CONTENT = {
         { title: "Build and review", text: "Devin built the site in small pull requests, each with desktop and mobile screenshots, and tested layout, keyboard use, and printing in a browser." },
         { title: "Deploy", text: "I turned on GitHub Pages using Devin's click-by-click steps. Every merged change now goes live automatically." }
       ],
-   
+   links: [
+        { label: "Devin session", url: "" },
+        { label: "GitHub repository", url: "https://github.com/xlmlx/lucia-lamar-cv" }
+      ],
+      linkPlaceholder: "link coming soon"
     },
 
     education: [
