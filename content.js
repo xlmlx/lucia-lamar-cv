@@ -85,7 +85,7 @@ window.CV_CONTENT = {
       { value: 30, decimals: 0, prefix: "~", suffix: "", label: "Events per year across EMEA", role: "velo3d" },
       { value: 200, decimals: 0, prefix: "", suffix: "", label: "Attendees at Experience Live Munich", role: "qualtrics" },
       { value: 1000, decimals: 0, prefix: "", suffix: "+", label: "SQLs from one six-month campaign", role: "google" },
-      { value: 1, decimals: 0, prefix: "$", suffix: "M+", label: "Budget co-managed", role: "qualtrics" }
+      { value: 3, decimals: 0, prefix: "$", suffix: "M", label: "Budget co-managed", role: "qualtrics" }
     ],
 
     // Skill filter buttons. "tag" must match the tags used on bullets.
@@ -135,7 +135,7 @@ window.CV_CONTENT = {
         bullets: [
           { text: "Translate global priorities into integrated DACH and EMEA field and demand programs aligned with regional sales priorities and pipeline goals", tags: ["field", "pipeline"] },
           { text: "Own end-to-end event programs, including Experience Live Munich (200 pax), webinars, speaker and agency coordination, attendee qualification, and post-event follow-up", tags: ["events", "field"] },
-          { text: "Co-manage budget of $1M+, using pipeline results to guide investment decisions", tags: ["pipeline"] },
+          { text: "Co-manage budget of $3M, using pipeline results to guide investment decisions", tags: ["pipeline"] },
           { text: "Run executive roundtables and dinners for top priority accounts, engaging senior decision-makers in partnership with Sales", tags: ["exec", "abm", "events"] },
           { text: "Present pipeline performance, insights, and recommendations to senior stakeholders in the bi-weekly DACH Pipeline Council and QBRs", tags: ["pipeline", "exec"] },
           { text: "Use generative AI to expand execution capacity, independently building internal event resources and landing pages, sales enablement materials, content, and messaging validation", tags: ["ai"] }
@@ -428,7 +428,7 @@ window.CV_CONTENT = {
         bullets: [
           { text: "Übersetzung globaler Prioritäten in integrierte Field- und Demand-Programme für DACH und EMEA, abgestimmt auf regionale Vertriebsprioritäten und Pipeline-Ziele" },
           { text: "End-to-End-Verantwortung für Eventprogramme, darunter Experience Live Munich (200 Teilnehmende), Webinare, Speaker- und Agenturkoordination, Teilnehmerqualifizierung und Follow-up" },
-          { text: "Mitverantwortung für ein Budget von über 1 Mio. $; Investitionsentscheidungen auf Basis von Pipeline-Ergebnissen" },
+          { text: "Mitverantwortung für ein Budget von 3 Mio. $; Investitionsentscheidungen auf Basis von Pipeline-Ergebnissen" },
           { text: "Executive Roundtables und Dinner für Top-Prioritäts-Accounts; Ansprache von Senior-Entscheidern gemeinsam mit dem Vertrieb" },
           { text: "Präsentation von Pipeline-Performance, Erkenntnissen und Empfehlungen vor Senior-Stakeholdern im zweiwöchentlichen DACH Pipeline Council und in QBRs" },
           { text: "Einsatz generativer KI zur Erweiterung der Umsetzungskapazität: eigenständige Erstellung interner Event-Ressourcen und Landingpages, Sales-Enablement-Materialien, Content und Validierung von Botschaften" }
