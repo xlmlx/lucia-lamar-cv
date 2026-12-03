@@ -43,8 +43,6 @@ You never need to "redeploy" by hand. Saving (committing) a change to the `main`
 | --- | --- |
 | Key number cards | `keyNumbers` |
 | Skill filter buttons | `skillFilters` |
-| Day-one plan tabs and the note above them | `plan` |
-| ROI calculator example numbers and labels | `roi` (change the numbers under `formats`) |
 | "Ask about Lucia" questions and answers (quoted from the cover letter) | `ask` |
 | Cover letter section (one line per paragraph) | `letter` |
 | Short names in the top menu | `navLabels` |
@@ -55,7 +53,7 @@ You never need to "redeploy" by hand. Saving (committing) a change to the `main`
 
 **"Ask about Lucia" answers are exact sentences from your cover letter.** If you change the letter in `letter`, update the matching answers in `ask` too. To hide the cover letter section, delete the whole `letter: [ … ],` block.
 
-**Abbreviations (glossary).** Any abbreviation listed under `glossary` (GTM, ABM, MDF, MQL, SQL, RSI, SA, QBR, ICP, ROI) automatically gets a dotted underline wherever it appears in your experience bullets, plan, and answers. Hovering, tapping, or tabbing to it shows the explanation; the full list is at the bottom of the page. To change an explanation, edit its text.
+**Abbreviations (glossary).** Any abbreviation listed under `glossary` (GTM, ABM, MDF, MQL, SQL, RSI, SA, QBR, ICP, ROI) automatically gets a dotted underline wherever it appears in your experience bullets, answers, and cover letter. Hovering, tapping, or tabbing to it shows the explanation; the full list is at the bottom of the page. To change an explanation, edit its text.
 
 **"Built with Devin".** In `devin`, edit `intro`, the four `steps`, and the three `learned` bullets. To add your Devin session link, paste it between the quotation marks of `url: ""` next to `label: "Devin session"`. Until then the site shows "link coming soon". When you are happy with the "What I learned" bullets, change `learnedDraft: true` to `learnedDraft: false` to remove the yellow "Draft" label.
 

@@ -67,8 +67,6 @@ window.CV_CONTENT = {
       numbers: "Key numbers",
       experience: "Experience",
       education: "Education",
-      plan: "My day-one plan for DACH and Central Europe",
-      roi: "Field marketing ROI calculator",
       ask: "Ask about Lucia",
       devin: "Built with Devin",
       letter: "Cover letter"
@@ -76,8 +74,6 @@ window.CV_CONTENT = {
 
     // Short names for the sticky menu (when the heading is long).
     navLabels: {
-      plan: "Day-one plan",
-      roi: "ROI calculator",
       ask: "Ask about Lucia",
       devin: "Built with Devin"
     },
@@ -214,73 +210,6 @@ window.CV_CONTENT = {
         ]
       }
     ],
-
-    // "My day-one plan" section (four tabs).
-    plan: {
-      note: "Draft framework to adapt with Sales and GTM Operations. Contains no Cognition data.",
-      tabs: [
-        {
-          label: "Where to show up (and where not)",
-          points: [
-            "Score every event on senior engineering and IT leader density, concentration of Sales-prioritized accounts, cost per qualified opportunity, partner co-host potential, and Sales follow-up capacity.",
-            "Favor executive dinners and roundtables, curated engineering-leader events, partner co-hosted workshops, and a few flagship conferences.",
-            "Say no to broad events where target accounts are not present."
-          ]
-        },
-        {
-          label: "Priority accounts with Sales",
-          points: [
-            "Agree a named-account list and tiers with Sales.",
-            "For each account, a short plan covering who to reach, which format, and which proof point.",
-            "Build an executive program around those accounts."
-          ]
-        },
-        {
-          label: "Partners and co-selling",
-          points: [
-            "Map regional system integrators, consultancies, and cloud and marketplace partners.",
-            "Choose two or three for joint programs.",
-            "Provide an enablement kit and campaign-in-a-box for partners."
-          ]
-        },
-        {
-          label: "Measure and reallocate",
-          points: [
-            "Set a baseline with GTM Operations: sourced and influenced pipeline, cost per opportunity, and ROI by event type.",
-            "Review monthly with Sales.",
-            "Reallocate budget quarterly to what works."
-          ]
-        }
-      ]
-    },
-
-    // ROI calculator. Change the example numbers under "formats".
-    roi: {
-      banner: "Illustrative model with example numbers. Not Cognition data.",
-      intro: "Change any number to see how event formats compare. Everything is calculated in your browser.",
-      inputs: {
-        cost: "Event cost (EUR)",
-        attendees: "Total attendees",
-        targetPct: "% of attendees from target accounts",
-        oppPct: "% of those who become qualified opportunities",
-        oppValue: "Average opportunity value (EUR)"
-      },
-      outputs: {
-        targetAttendees: "Target-account attendees",
-        opps: "Expected qualified opportunities",
-        pipeline: "Expected pipeline",
-        pipelinePerEur: "Pipeline per EUR spent",
-        costPerOpp: "Cost per opportunity"
-      },
-      chartTitle: "Compare formats",
-      chartMetricLabel: "Show:",
-      reset: "Reset example numbers",
-      formats: [
-        { name: "Executive dinner", cost: 12000, attendees: 20, targetPct: 80, oppPct: 25, oppValue: 80000 },
-        { name: "Partner workshop", cost: 8000, attendees: 40, targetPct: 50, oppPct: 15, oppValue: 60000 },
-        { name: "Large conference booth", cost: 60000, attendees: 600, targetPct: 15, oppPct: 5, oppValue: 70000 }
-      ]
-    },
 
     // "Ask about Lucia" quick answers. Only facts from the CV.
     // Set draft: false once you have edited an answer marked as draft.
@@ -441,15 +370,11 @@ window.CV_CONTENT = {
       numbers: "Kennzahlen",
       experience: "Berufserfahrung",
       education: "Ausbildung",
-      plan: "Mein Plan ab Tag eins für DACH und Zentraleuropa",
-      roi: "ROI-Rechner für Field Marketing",
       ask: "Fragen zu Lucia",
       devin: "Mit Devin gebaut",
       letter: "Anschreiben"
     },
     navLabels: {
-      plan: "Plan ab Tag eins",
-      roi: "ROI-Rechner",
       ask: "Fragen zu Lucia",
       devin: "Mit Devin gebaut"
     },
@@ -553,71 +478,6 @@ window.CV_CONTENT = {
         ]
       }
     ],
-
-    plan: {
-      note: "Entwurf eines Rahmens, der mit Vertrieb und GTM Operations angepasst wird. Enthält keine Daten von Cognition.",
-      tabs: [
-        {
-          label: "Wo ich präsent bin (und wo nicht)",
-          points: [
-            "Jedes Event bewerten nach Dichte an Senior-Engineering- und IT-Führungskräften, Konzentration vom Vertrieb priorisierter Accounts, Kosten pro qualifizierter Opportunity, Potenzial für Co-Hosting mit Partnern und Follow-up-Kapazität im Vertrieb.",
-            "Bevorzugt: Executive Dinner und Roundtables, kuratierte Events für Engineering-Führungskräfte, gemeinsam mit Partnern veranstaltete Workshops und einige wenige Flagship-Konferenzen.",
-            "Nein zu breiten Events, auf denen Zielaccounts nicht vertreten sind."
-          ]
-        },
-        {
-          label: "Prioritäts-Accounts mit dem Vertrieb",
-          points: [
-            "Liste benannter Accounts und Tiers mit dem Vertrieb abstimmen.",
-            "Für jeden Account ein kurzer Plan: wen ansprechen, welches Format, welcher Proof Point.",
-            "Ein Executive-Programm rund um diese Accounts aufbauen."
-          ]
-        },
-        {
-          label: "Partner und Co-Selling",
-          points: [
-            "Regionale Systemintegratoren, Beratungen sowie Cloud- und Marketplace-Partner erfassen.",
-            "Zwei oder drei für gemeinsame Programme auswählen.",
-            "Ein Enablement-Kit und Campaign-in-a-Box für Partner bereitstellen."
-          ]
-        },
-        {
-          label: "Messen und umschichten",
-          points: [
-            "Mit GTM Operations eine Baseline festlegen: Sourced und Influenced Pipeline, Kosten pro Opportunity und ROI nach Eventtyp.",
-            "Monatliches Review mit dem Vertrieb.",
-            "Budget quartalsweise dorthin umschichten, wo es wirkt."
-          ]
-        }
-      ]
-    },
-
-    roi: {
-      banner: "Illustratives Modell mit Beispielzahlen. Keine Daten von Cognition.",
-      intro: "Ändern Sie eine beliebige Zahl, um Eventformate zu vergleichen. Alles wird in Ihrem Browser berechnet.",
-      inputs: {
-        cost: "Eventkosten (EUR)",
-        attendees: "Teilnehmende gesamt",
-        targetPct: "% der Teilnehmenden aus Zielaccounts",
-        oppPct: "% davon, die zu qualifizierten Opportunities werden",
-        oppValue: "Durchschnittlicher Opportunity-Wert (EUR)"
-      },
-      outputs: {
-        targetAttendees: "Teilnehmende aus Zielaccounts",
-        opps: "Erwartete qualifizierte Opportunities",
-        pipeline: "Erwartete Pipeline",
-        pipelinePerEur: "Pipeline pro ausgegebenem Euro",
-        costPerOpp: "Kosten pro Opportunity"
-      },
-      chartTitle: "Formate vergleichen",
-      chartMetricLabel: "Anzeigen:",
-      reset: "Beispielzahlen zurücksetzen",
-      formats: [
-        { name: "Executive Dinner" },
-        { name: "Partner-Workshop" },
-        { name: "Großer Konferenzstand" }
-      ]
-    },
 
     ask: {
       intro: "Wählen Sie eine Frage. Die Antworten sind Zitate aus meinem Anschreiben (auf Englisch).",
