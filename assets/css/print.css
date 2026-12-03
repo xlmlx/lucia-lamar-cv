@@ -41,3 +41,6 @@ a[href]::after { content: none !important; }
 .side-details > summary::after { content: none !important; }
 
 .extra { display: none !important; }
+.lang-switch, .draft-notice, .glossary { display: none !important; }
+.term-tip { display: none !important; }
+.term-btn { text-decoration: none !important; color: inherit !important; }

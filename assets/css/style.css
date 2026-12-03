@@ -223,6 +223,58 @@ button { font: inherit; }
   .tab-panel { padding: 12px 14px 4px; }
 }
 
+/* ---------- Step 4: glossary, Built with Devin, language ---------- */
+.role.settled .role-panel-inner { overflow: visible; }
+.term { position: relative; display: inline; }
+.term-btn {
+  display: inline; padding: 0; margin: 0; border: 0; background: none; font: inherit; color: inherit; cursor: help;
+  text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: var(--accent);
+}
+.term-btn:hover { color: var(--accent); }
+.term-tip {
+  --shift: 0px;
+  display: none; position: absolute; z-index: 30; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(calc(-50% + var(--shift)));
+  width: max-content; max-width: min(280px, calc(100vw - 16px));
+  padding: 8px 12px; border-radius: 6px; background: var(--black); color: var(--white);
+  font-size: 14px; font-weight: 400; font-style: normal; line-height: 1.45; text-align: left; white-space: normal;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18); pointer-events: auto;
+}
+.term:hover .term-tip, .term-btn:focus-visible + .term-tip, .term.pinned .term-tip { display: block; }
+.term.dismissed .term-tip { display: none; }
+.filtering .bullets li.no-match .term-btn { text-decoration-color: currentColor; }
+
+.glossary { margin-bottom: 12px; }
+.glossary summary { cursor: pointer; font-weight: 700; color: var(--accent); min-height: 32px; display: inline-flex; align-items: center; }
+.glossary dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; margin: 10px 0 0; }
+.glossary dl div { display: flex; gap: 10px; }
+.glossary dt { flex: none; width: 3.2em; font-weight: 700; color: var(--text); }
+.glossary dd { margin: 0; color: #3d3d3d; }
+
+.devin-intro { font-size: 18px; margin: 0 0 18px; max-width: 62ch; }
+.timeline { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: none; }
+.step { position: relative; display: flex; gap: 10px; padding: 14px; border: 1px solid var(--gray-light); border-radius: 8px; }
+.step-num { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--white); font-weight: 700; font-size: 14px; }
+.step-title { margin: 2px 0 4px; font-size: 16px; }
+.step p { margin: 0; font-size: 14.5px; color: #3d3d3d; }
+.devin-links { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 18px; padding: 0; }
+.link-placeholder { color: var(--gray); font-style: italic; }
+#devin-learned-title { margin-bottom: 6px; }
+
+.lang-switch { display: inline-flex; border: 1px solid var(--gray-light); border-radius: 999px; overflow: hidden; margin-left: auto; }
+.lang-switch a { display: inline-grid; place-items: center; min-width: 44px; min-height: 36px; padding: 0 10px; font-weight: 700; font-size: 14px; color: var(--text); text-decoration: none; }
+.lang-switch a:hover { color: var(--accent); }
+.lang-switch a[aria-current="true"] { background: var(--text); color: var(--white); }
+.draft-notice { margin: 0 0 16px; padding: 8px 12px; border: 1px solid #c99a00; border-radius: 6px; background: #fff4d6; color: #5c4600; font-size: 14.5px; }
+
+@media (max-width: 1100px) {
+  .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .timeline { grid-template-columns: minmax(0, 1fr); }
+  .glossary dl { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }

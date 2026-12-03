@@ -14,6 +14,7 @@
 window.CV_CONTENT = {
   en: {
     name: "Lucia M. Lamar",
+    locale: "en-US", // number format
     tagline: "B2B field marketer, Munich",
 
     // Files used by the page (paths are relative to this file).
@@ -49,6 +50,18 @@ window.CV_CONTENT = {
       filterNone: "Filter cleared",
       seeRole: "See role",
       draft: "Draft",
+      highlights: "highlights",
+      sidebarLabel: "Profile and contact",
+      profileHeading: "Profile",
+      contactHeading: "Contact",
+      languagesHeading: "Languages",
+      skillsHeading: "Skills & Platforms",
+      langLabel: "Language",
+      draftNotice: "",
+      glossaryTitle: "Glossary of abbreviations",
+      questionsLabel: "Questions",
+      closeSearch: "Close search",
+      results: "Results",
       footer: "No cookies, no tracking, no third-party scripts."
     },
 
@@ -59,14 +72,16 @@ window.CV_CONTENT = {
       education: "Education",
       plan: "My day-one plan for DACH and Central Europe",
       roi: "Field marketing ROI calculator",
-      ask: "Ask about Lucia"
+      ask: "Ask about Lucia",
+      devin: "Built with Devin"
     },
 
     // Short names for the sticky menu (when the heading is long).
     navLabels: {
       plan: "Day-one plan",
       roi: "ROI calculator",
-      ask: "Ask about Lucia"
+      ask: "Ask about Lucia",
+      devin: "Built with Devin"
     },
 
     // Animated numbers. "role" must match an experience "id" below.
@@ -306,6 +321,44 @@ window.CV_CONTENT = {
       ]
     },
 
+    // Abbreviations explained in tooltips (hover, tap, or Tab to them).
+    glossary: {
+      GTM: "Go-to-market: how a company brings a product to customers (target segments, channels, messaging, and sales approach).",
+      ABM: "Account-based marketing: marketing focused on a defined list of target companies, planned together with Sales.",
+      MDF: "Market development funds: budget a technology vendor gives partners for joint marketing activities.",
+      MQL: "Marketing-qualified lead: a contact who meets Marketing's criteria to be passed to Sales.",
+      SQL: "Sales-qualified lead: a lead that Sales has reviewed and accepted as worth pursuing.",
+      RSI: "Regional system integrator: a consulting partner that implements technology for customers in a specific region.",
+      SA: "Solutions architect: a technical expert who designs how a product fits a customer's environment.",
+      QBR: "Quarterly business review: a regular meeting to review results and plan the next quarter.",
+      ICP: "Ideal customer profile: a description of the companies most likely to buy and succeed with a product.",
+      ROI: "Return on investment: the value gained compared with the money spent."
+    },
+
+    // "Built with Devin" section. Only things that actually happened.
+    // Paste your Devin session link between the quotes after url: "".
+    devin: {
+      intro: "I am a marketer, not a developer. I described this site in plain English, and Devin built, tested, and deployed it.",
+      steps: [
+        { title: "Prompt", text: "I wrote one brief in plain English with my CV text, the design, privacy rules, and the features I wanted, and attached my CV and photo." },
+        { title: "Plan", text: "Devin replied with a five-step plan and four questions: the site address, what to remove from the PDF, who merges changes, and how to publish." },
+        { title: "Build and review", text: "Devin built the site in small pull requests, each with desktop and mobile screenshots, and tested layout, keyboard use, and printing in a browser." },
+        { title: "Deploy", text: "I turned on GitHub Pages using Devin's click-by-click steps. Every merged change now goes live automatically." }
+      ],
+      links: [
+        { label: "Devin session", url: "" },
+        { label: "GitHub repository", url: "https://github.com/xlmlx/lucia-lamar-cv" }
+      ],
+      linkPlaceholder: "link coming soon",
+      learnedTitle: "What I learned",
+      learnedDraft: true, // change to false after you have edited the three bullets
+      learned: [
+        "Clear, specific instructions in plain English matter more than technical knowledge.",
+        "Reviewing small steps with screenshots let me give feedback without reading code.",
+        "Decisions about privacy, such as what to show and what to hide, are best made up front."
+      ]
+    },
+
     education: [
       {
         degree: "Master of Business Administration | M.B.A.",
@@ -322,5 +375,307 @@ window.CV_CONTENT = {
         note: "Concentration: Marketing"
       }
     ]
+  },
+
+  /*
+    ============================================================
+    GERMAN VERSION (DRAFT, for Lucia's review). Shown at ?lang=de
+    Anything not listed here is taken from the English version
+    above (for example email, links, dates, numbers, and tags).
+    Lists are matched by position: the 1st item here translates
+    the 1st item in English, and so on.
+    ============================================================
+  */
+  de: {
+    locale: "de-DE",
+    tagline: "B2B-Field-Marketerin, München",
+    photo: { alt: "Porträtfoto von Lucia M. Lamar" },
+
+    ui: {
+      skipLink: "Zum Hauptinhalt springen",
+      downloadCv: "Lebenslauf (PDF, Englisch)",
+      copyLink: "Link kopieren",
+      linkCopied: "Link kopiert",
+      copyFailed: "Kopieren fehlgeschlagen",
+      emailMe: "E-Mail schreiben",
+      navLabel: "Abschnitte",
+      search: "Suche",
+      searchTitle: "Zu einem Abschnitt oder einer Position springen",
+      searchPlaceholder: "Abschnitte und Positionen durchsuchen…",
+      searchHint: "↑ ↓ zum Auswählen, Enter zum Öffnen, Esc zum Schließen",
+      noResults: "Keine Treffer",
+      groupSections: "Abschnitte",
+      groupRoles: "Positionen",
+      expandAll: "Alle aufklappen",
+      collapseAll: "Alle zuklappen",
+      filterLabel: "Nach Kompetenz hervorheben:",
+      clearFilter: "Zurücksetzen",
+      filterStatus: "{n} passende Punkte hervorgehoben",
+      filterNone: "Filter zurückgesetzt",
+      seeRole: "Zur Position",
+      draft: "Entwurf",
+      highlights: "Highlights",
+      sidebarLabel: "Profil und Kontakt",
+      profileHeading: "Profil",
+      contactHeading: "Kontakt",
+      languagesHeading: "Sprachen",
+      skillsHeading: "Kompetenzen & Plattformen",
+      langLabel: "Sprache",
+      draftNotice: "Entwurf: Die deutsche Fassung ist noch nicht von Lucia geprüft.",
+      glossaryTitle: "Glossar der Abkürzungen",
+      questionsLabel: "Fragen",
+      closeSearch: "Suche schließen",
+      results: "Ergebnisse",
+      footer: "Keine Cookies, kein Tracking, keine Skripte von Drittanbietern."
+    },
+
+    sections: {
+      numbers: "Kennzahlen",
+      experience: "Berufserfahrung",
+      education: "Ausbildung",
+      plan: "Mein Plan ab Tag eins für DACH und Zentraleuropa",
+      roi: "ROI-Rechner für Field Marketing",
+      ask: "Fragen zu Lucia",
+      devin: "Mit Devin gebaut"
+    },
+    navLabels: {
+      plan: "Plan ab Tag eins",
+      roi: "ROI-Rechner",
+      ask: "Fragen zu Lucia",
+      devin: "Mit Devin gebaut"
+    },
+
+    keyNumbers: [
+      { label: "Wachstum der marketinggenerierten Pipeline" },
+      { label: "Marketing-Anteil am Umsatz, ausgehend von 0 %" },
+      { label: "Events pro Jahr in EMEA" },
+      { label: "Teilnehmende bei Experience Live Munich" },
+      { label: "SQLs aus einer sechsmonatigen Kampagne" },
+      { label: "Mitverantwortetes Budget" }
+    ],
+
+    skillFilters: [
+      { label: "Field Marketing" },
+      { label: "Partner-Marketing und Co-Selling" },
+      { label: "ABM" },
+      { label: "Executive-Programme" },
+      { label: "Events" },
+      { label: "Pipeline und Analytics" },
+      { label: "KI" }
+    ],
+
+    profile:
+      "Internationale B2B-Technologie-Marketerin mit über zehn Jahren Erfahrung in den USA und EMEA, die amerikanische Unternehmenskultur mit unterschiedlichen europäischen Märkten, Kunden und Partnern verbindet. Hat regionale Marktpräsenz von Grund auf aufgebaut und Vertriebsprioritäten in integrierte Programme übersetzt, die Pipeline und Umsatz generieren. Verbindet Field-, Partner- und Account-based Marketing mit Executive Engagement, kommerzieller Analyse und Budgetverantwortung. Erfahrung in Deep Tech und Enterprise-Technologie sowie praktische Erfahrung mit KI-Tools. Deutsch fließend; Englisch und Spanisch auf Muttersprachniveau.",
+
+    contact: { location: "München, Deutschland" },
+
+    languages: [
+      { name: "Englisch", level: "Muttersprache" },
+      { name: "Spanisch", level: "Muttersprache" },
+      { name: "Deutsch", level: "Fließend" }
+    ],
+
+    skills: [
+      { group: "Strategie und Programme", items: "Regionale Field-Strategie und GTM, Partner-Marketing und Co-Selling, ABM, Executive- und Partnerprogramme, Budgetverantwortung" },
+      { group: "Eventmanagement" },
+      { group: "Marketing-Automation und CRM" },
+      { group: "Analyse und Reporting", items: "Tableau, Analyse der Kampagnenperformance, Pipeline-Reviews und Attribution" },
+      { group: "Content- und Kreativtools", items: "Generative KI-Tools, Figma, Canva, Copywriting und Lektorat" },
+      { group: "Zusammenarbeit und Workflow" },
+      { group: "Globales Marketing", items: "Kampagnenumsetzung in mehreren Märkten, Lokalisierung und Übersetzung" }
+    ],
+
+    // Job titles and company names stay in English.
+    experience: [
+      {
+        industry: "SaaS / Markt- und Zielgruppenforschung",
+        dates: "09/2024 – heute",
+        location: "München, DE",
+        bullets: [
+          { text: "Übersetzung globaler Prioritäten in integrierte Field- und Demand-Programme für DACH und EMEA, abgestimmt auf regionale Vertriebsprioritäten und Pipeline-Ziele" },
+          { text: "End-to-End-Verantwortung für Eventprogramme, darunter Experience Live Munich (200 Teilnehmende), Webinare, Speaker- und Agenturkoordination, Teilnehmerqualifizierung und Follow-up" },
+          { text: "Mitverantwortung für ein Budget von über 1 Mio. $; Investitionsentscheidungen auf Basis von Pipeline-Ergebnissen" },
+          { text: "Executive Roundtables und Dinner für Top-Prioritäts-Accounts; Ansprache von Senior-Entscheidern gemeinsam mit dem Vertrieb" },
+          { text: "Präsentation von Pipeline-Performance, Erkenntnissen und Empfehlungen vor Senior-Stakeholdern im zweiwöchentlichen DACH Pipeline Council und in QBRs" },
+          { text: "Einsatz generativer KI zur Erweiterung der Umsetzungskapazität: eigenständige Erstellung interner Event-Ressourcen und Landingpages, Sales-Enablement-Materialien, Content und Validierung von Botschaften" }
+        ]
+      },
+      {
+        industry: "Additive Fertigung mit Metall",
+        bullets: [
+          { text: "Als erste und einzige EMEA-Marketerin eingestellt, um das regionale Marketing für ein Deep-Tech-Startup aus dem Silicon Valley bei der Expansion nach Europa aufzubauen – Funktion und Marktpräsenz von Grund auf" },
+          { text: "Steigerung der marketinggenerierten Pipeline um das 3,5-Fache; Marketing-Anteil am Umsatz von 0 % auf rund 40 % erhöht" },
+          { text: "Verantwortung für das gesamte Eventportfolio in EMEA; Aufbau und Umsetzung integrierter regionaler Programme mit ABM, digitaler Demand Generation, Content Syndication, Partner-Marketing und rund 30 Events pro Jahr" },
+          { text: "Aufbau von Beziehungen zu regionalen Vertriebsteams, Partnern, Lieferanten, Agenturen und Branchenverbänden, um die Reichweite zu erhöhen und die Marktentwicklung zu unterstützen" },
+          { text: "Zusammenarbeit mit Marketing Operations bei Pipeline-Reviews, Performance-Reporting und der Allokation eines Marketingbudgets von 1,2 Mio. $ zur ROI-Optimierung" }
+        ]
+      },
+      {
+        location: "München, DE",
+        bullets: [
+          { text: "Unterstützung regionaler Systemintegrations-Partner (RSI) in EMEA mit Marketing- und Leadgenerierungskampagnen; eine sechsmonatige IDG-Cloud-Hub-Kampagne generierte über 1000 SQLs" },
+          { text: "Koordination der EMEA-Ausgabe des Google Cloud Next '21 Partner Summit in Abstimmung mit globalen und regionalen Teams, inklusive Agenda, Kommunikation mit Senior-Stakeholdern, Content, Agenturen und Reporting" },
+          { text: "Unterstützung bei MDF-Planung und -Allokation; Pflege der Partner-Marketing-Studio-Ressourcen und Campaign-in-a-Box-Assets für die Umsetzung durch Partner" }
+        ]
+      },
+      {
+        location: "München, DE",
+        bullets: [
+          { text: "Verantwortung für das Azure Sphere Train-the-Trainer-Programm; Ausbau des Vertriebspartner-Ökosystems durch Bootcamps und Onboarding für Systemintegratoren und weitere Partner" },
+          { text: "Ausbau der Azure-Sphere-Partnerkanäle und des Co-Sellings; bessere Partnerperformance und Aufnahme von Partnerlösungen in den One-Commercial-Partner-Katalog von Microsoft" },
+          { text: "Entwicklung und Launch der EMEA-GTM-Aktivitäten für Azure Sphere bis zur allgemeinen Verfügbarkeit, mit Joint Marketing und ABM für Schlüsselkunden und Ökosystem-Partner" },
+          { text: "End-to-End-Umsetzung von EMEA-IoT-Channel-Events, von Budget und Sponsoring bis zum Vor-Ort-Support" },
+          { text: "Erstellung technischer Inhalte wie Whitepaper, Webinare und Workshops gemeinsam mit SAs" },
+          { text: "Zusammenarbeit mit Verantwortlichen aus TeleQual, Datenschutz und Compliance zur Neugestaltung der Workflows für Leadgenerierung und Leadmanagement – für eine effizientere Pipeline und bessere Data Governance" }
+        ]
+      },
+      {
+        industry: "Test- und Messtechnik",
+        location: "München, DE",
+        bullets: [
+          { text: "Lokalisierung komplexer technischer Inhalte für globale Märkte gemeinsam mit Engineering-Teams" },
+          { text: "Steuerung funktionsübergreifender Stakeholder aus Konzernzentrale, regionalen Teams und Partnern" }
+        ]
+      },
+      {
+        bullets: [
+          { text: "Leitung funktionsübergreifender Transformationsinitiativen in Vertrieb, Support sowie Risk & Compliance" },
+          { text: "Verhandlung strategischer Partnerschaften mit großen Finanzinstituten in EMEA und den USA" }
+        ]
+      }
+    ],
+
+    plan: {
+      note: "Entwurf eines Rahmens, der mit Vertrieb und GTM Operations angepasst wird. Enthält keine Daten von Cognition.",
+      tabs: [
+        {
+          label: "Wo ich präsent bin (und wo nicht)",
+          points: [
+            "Jedes Event bewerten nach Dichte an Senior-Engineering- und IT-Führungskräften, Konzentration vom Vertrieb priorisierter Accounts, Kosten pro qualifizierter Opportunity, Potenzial für Co-Hosting mit Partnern und Follow-up-Kapazität im Vertrieb.",
+            "Bevorzugt: Executive Dinner und Roundtables, kuratierte Events für Engineering-Führungskräfte, gemeinsam mit Partnern veranstaltete Workshops und einige wenige Flagship-Konferenzen.",
+            "Nein zu breiten Events, auf denen Zielaccounts nicht vertreten sind."
+          ]
+        },
+        {
+          label: "Prioritäts-Accounts mit dem Vertrieb",
+          points: [
+            "Liste benannter Accounts und Tiers mit dem Vertrieb abstimmen.",
+            "Für jeden Account ein kurzer Plan: wen ansprechen, welches Format, welcher Proof Point.",
+            "Ein Executive-Programm rund um diese Accounts aufbauen."
+          ]
+        },
+        {
+          label: "Partner und Co-Selling",
+          points: [
+            "Regionale Systemintegratoren, Beratungen sowie Cloud- und Marketplace-Partner erfassen.",
+            "Zwei oder drei für gemeinsame Programme auswählen.",
+            "Ein Enablement-Kit und Campaign-in-a-Box für Partner bereitstellen."
+          ]
+        },
+        {
+          label: "Messen und umschichten",
+          points: [
+            "Mit GTM Operations eine Baseline festlegen: Sourced und Influenced Pipeline, Kosten pro Opportunity und ROI nach Eventtyp.",
+            "Monatliches Review mit dem Vertrieb.",
+            "Budget quartalsweise dorthin umschichten, wo es wirkt."
+          ]
+        }
+      ]
+    },
+
+    roi: {
+      banner: "Illustratives Modell mit Beispielzahlen. Keine Daten von Cognition.",
+      intro: "Ändern Sie eine beliebige Zahl, um Eventformate zu vergleichen. Alles wird in Ihrem Browser berechnet.",
+      inputs: {
+        cost: "Eventkosten (EUR)",
+        attendees: "Teilnehmende gesamt",
+        targetPct: "% der Teilnehmenden aus Zielaccounts",
+        oppPct: "% davon, die zu qualifizierten Opportunities werden",
+        oppValue: "Durchschnittlicher Opportunity-Wert (EUR)"
+      },
+      outputs: {
+        targetAttendees: "Teilnehmende aus Zielaccounts",
+        opps: "Erwartete qualifizierte Opportunities",
+        pipeline: "Erwartete Pipeline",
+        pipelinePerEur: "Pipeline pro ausgegebenem Euro",
+        costPerOpp: "Kosten pro Opportunity"
+      },
+      chartTitle: "Formate vergleichen",
+      chartMetricLabel: "Anzeigen:",
+      reset: "Beispielzahlen zurücksetzen",
+      formats: [
+        { name: "Executive Dinner" },
+        { name: "Partner-Workshop" },
+        { name: "Großer Konferenzstand" }
+      ]
+    },
+
+    ask: {
+      intro: "Wählen Sie eine Frage. Die Antworten beruhen ausschließlich auf meinem Lebenslauf.",
+      questions: [
+        {
+          q: "Was hat sie von Grund auf aufgebaut?",
+          a: "Bei Velo3D wurde Lucia als erste und einzige EMEA-Marketerin für ein Deep-Tech-Startup aus dem Silicon Valley eingestellt, das nach Europa expandierte. Sie baute die regionale Marketingfunktion und Marktpräsenz von Grund auf auf: Die marketinggenerierte Pipeline wuchs um das 3,5-Fache, und der Marketing-Anteil am Umsatz stieg von 0 % auf rund 40 %.",
+          link: { label: "Zur Position bei Velo3D" }
+        },
+        {
+          q: "Wie arbeitet sie mit Partnern?",
+          a: "Partner-Marketing zieht sich durch ihre gesamte Laufbahn. Bei Google Cloud unterstützte sie regionale Systemintegrations-Partner in EMEA; eine sechsmonatige IDG-Cloud-Hub-Kampagne generierte über 1000 SQLs, und sie unterstützte die MDF-Planung sowie Campaign-in-a-Box-Assets für die Umsetzung durch Partner. Bei Microsoft verantwortete sie das Azure Sphere Train-the-Trainer-Programm, baute Partnerkanäle und Co-Selling aus und brachte Partnerlösungen in den One-Commercial-Partner-Katalog von Microsoft.",
+          link: { label: "Zur Position bei Google Cloud" }
+        },
+        {
+          q: "Wie arbeitet sie mit dem Vertrieb?",
+          a: "Sie übersetzt Vertriebsprioritäten in integrierte Programme, die Pipeline generieren. Bei Qualtrics stimmt sie Field-Programme für DACH und EMEA auf regionale Vertriebsprioritäten und Pipeline-Ziele ab, veranstaltet gemeinsam mit dem Vertrieb Executive Roundtables und Dinner für Top-Prioritäts-Accounts und präsentiert Pipeline-Performance, Erkenntnisse und Empfehlungen im zweiwöchentlichen DACH Pipeline Council und in QBRs.",
+          link: { label: "Zur Position bei Qualtrics" }
+        },
+        {
+          q: "Wie nutzt sie KI?",
+          a: "Bei Qualtrics nutzt sie generative KI, um ihre Umsetzungskapazität zu erweitern, und erstellt eigenständig interne Event-Ressourcen und Landingpages, Sales-Enablement-Materialien, Content und die Validierung von Botschaften. Diese Website ist ein weiteres Beispiel: Sie hat sie in einfachem Englisch beschrieben, und Devin hat sie gebaut."
+        },
+        {
+          q: "Was würde sie in DACH zuerst umsetzen?",
+          a: "Ihr Plan-Entwurf ab Tag eins hat vier Teile: entscheiden, wo sie präsent ist (und wo nicht), indem Events nach Dichte an Senior-Engineering- und IT-Führungskräften, Prioritäts-Accounts, Kosten pro qualifizierter Opportunity, Co-Hosting-Potenzial mit Partnern und Follow-up-Kapazität im Vertrieb bewertet werden; eine Liste benannter Accounts und Tiers mit dem Vertrieb abstimmen; zwei oder drei Partner für gemeinsame Programme auswählen; und mit GTM Operations eine Mess-Baseline festlegen, die monatlich mit dem Vertrieb überprüft wird.",
+          link: { label: "Zum Plan ab Tag eins" }
+        },
+        {
+          q: "Warum Cognition?",
+          a: "Ich möchte einen autonomen Engineering-Agenten bei Senior-Engineering-Führungskräften vermarkten. Ich habe bei Microsoft, Google Cloud und Velo3D technische Produkte für Engineers vermarktet und möchte in DACH eine Field-Funktion von Grund auf aufbauen."
+        }
+      ]
+    },
+
+    glossary: {
+      GTM: "Go-to-Market: wie ein Unternehmen ein Produkt zu seinen Kunden bringt (Zielsegmente, Kanäle, Botschaften und Vertriebsansatz).",
+      ABM: "Account-based Marketing: Marketing für eine festgelegte Liste von Zielunternehmen, gemeinsam mit dem Vertrieb geplant.",
+      MDF: "Market Development Funds: Budget, das ein Technologieanbieter Partnern für gemeinsame Marketingaktivitäten bereitstellt.",
+      MQL: "Marketing Qualified Lead: ein Kontakt, der die Kriterien des Marketings für die Übergabe an den Vertrieb erfüllt.",
+      SQL: "Sales Qualified Lead: ein Lead, den der Vertrieb geprüft und als verfolgenswert akzeptiert hat.",
+      RSI: "Regional System Integrator: ein Beratungspartner, der Technologie für Kunden in einer bestimmten Region implementiert.",
+      SA: "Solutions Architect: technische Fachperson, die plant, wie ein Produkt in die Umgebung eines Kunden passt.",
+      QBR: "Quarterly Business Review: regelmäßiges Meeting, um Ergebnisse zu prüfen und das nächste Quartal zu planen.",
+      ICP: "Ideal Customer Profile: Beschreibung der Unternehmen, die ein Produkt am ehesten kaufen und damit erfolgreich sind.",
+      ROI: "Return on Investment: der erzielte Nutzen im Verhältnis zu den eingesetzten Mitteln."
+    },
+
+    devin: {
+      intro: "Ich bin Marketerin, keine Entwicklerin. Ich habe diese Website in einfachem Englisch beschrieben, und Devin hat sie gebaut, getestet und veröffentlicht.",
+      steps: [
+        { title: "Prompt", text: "Ich habe ein Briefing in einfachem Englisch geschrieben – mit meinem Lebenslauftext, dem Design, Datenschutzregeln und den gewünschten Funktionen – und meinen Lebenslauf und mein Foto angehängt." },
+        { title: "Plan", text: "Devin antwortete mit einem Plan in fünf Schritten und vier Fragen: Web-Adresse, was aus dem PDF entfernt wird, wer Änderungen übernimmt und wie veröffentlicht wird." },
+        { title: "Bauen und prüfen", text: "Devin hat die Website in kleinen Pull Requests gebaut, jeweils mit Screenshots für Desktop und Mobilgeräte, und Layout, Tastaturbedienung und Druck im Browser getestet." },
+        { title: "Veröffentlichen", text: "Ich habe GitHub Pages mit Devins Klick-für-Klick-Anleitung aktiviert. Jede übernommene Änderung geht jetzt automatisch live." }
+      ],
+      links: [
+        { label: "Devin-Sitzung" },
+        { label: "GitHub-Repository" }
+      ],
+      linkPlaceholder: "Link folgt",
+      learnedTitle: "Was ich gelernt habe",
+      learned: [
+        "Klare, konkrete Anweisungen in einfacher Sprache sind wichtiger als technisches Wissen.",
+        "Durch kleine Schritte mit Screenshots konnte ich Feedback geben, ohne Code zu lesen.",
+        "Datenschutzentscheidungen – was gezeigt und was verborgen wird – trifft man am besten gleich zu Beginn."
+      ]
+    }
   }
 };
