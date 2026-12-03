@@ -476,11 +476,6 @@ window.CV_CONTENT = {
         { title: "Bauen und prüfen", text: "Devin hat die Website in kleinen Pull Requests gebaut, jeweils mit Screenshots für Desktop und Mobilgeräte, und Layout, Tastaturbedienung und Druck im Browser getestet." },
         { title: "Veröffentlichen", text: "Ich habe GitHub Pages mit Devins Klick-für-Klick-Anleitung aktiviert. Jede übernommene Änderung geht jetzt automatisch live." }
       ],
-      links: [
-        { label: "Devin-Sitzung" },
-        { label: "GitHub-Repository" }
-      ],
-      linkPlaceholder: "Link folgt"
     }
   }
 };
