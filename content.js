@@ -15,7 +15,6 @@ window.CV_CONTENT = {
   en: {
     name: "Lucia M. Lamar",
     locale: "en-US", // number format
-    tagline: "B2B field marketer, Munich",
 
     // Files used by the page (paths are relative to this file).
     photo: {
@@ -50,7 +49,6 @@ window.CV_CONTENT = {
       filterNone: "Filter cleared",
       seeRole: "See role",
       draft: "Draft",
-      highlights: "highlights",
       sidebarLabel: "Profile and contact",
       profileHeading: "Profile",
       contactHeading: "Contact",
@@ -61,8 +59,7 @@ window.CV_CONTENT = {
       glossaryTitle: "Glossary of abbreviations",
       questionsLabel: "Questions",
       closeSearch: "Close search",
-      results: "Results",
-      footer: "No cookies, no tracking, no third-party scripts."
+      results: "Results"
     },
 
     // Section names (used for headings, the menu, and search).
@@ -73,7 +70,8 @@ window.CV_CONTENT = {
       plan: "My day-one plan for DACH and Central Europe",
       roi: "Field marketing ROI calculator",
       ask: "Ask about Lucia",
-      devin: "Built with Devin"
+      devin: "Built with Devin",
+      letter: "Cover letter"
     },
 
     // Short names for the sticky menu (when the heading is long).
@@ -287,39 +285,52 @@ window.CV_CONTENT = {
     // "Ask about Lucia" quick answers. Only facts from the CV.
     // Set draft: false once you have edited an answer marked as draft.
     ask: {
-      intro: "Pick a question. Answers are based only on my CV.",
+      intro: "Pick a question. The answers are quoted from my cover letter.",
       questions: [
         {
           q: "What has she built from scratch?",
-          a: "At Velo3D, Lucia was hired as the first and only EMEA marketer for a Silicon Valley deep-tech startup expanding into Europe. She built the regional marketing function and market presence from the ground up: marketing-generated pipeline grew 3.5x, and Marketing's contribution to revenue grew from 0% to approximately 40%.",
+          a: "As the first and only marketing hire in EMEA, I helped establish the company’s presence in the region from the ground up. That meant much more than campaigns: setting up the office, sourcing furniture and coordinating the space, organizing demo equipment shipments and customs paperwork for trade shows, building relationships with suppliers, industry associations and partners, and creating the marketing infrastructure needed to support a growing business. I enjoy that early-stage environment where there is no established playbook yet and the opportunity is to build one.",
           link: { href: "#role-velo3d", label: "See the Velo3D role" }
         },
         {
-          q: "How does she work with partners?",
-          a: "Partner marketing runs through her career. At Google Cloud she supported regional system integrator partners across EMEA, where a six-month IDG Cloud Hub campaign generated 1000+ SQLs, and she supported MDF planning and campaign-in-a-box assets for partner-led execution. At Microsoft she owned the Azure Sphere Train-the-Trainer program, grew partner channels and co-selling, and got partner solutions into Microsoft's One Commercial Partner catalog.",
-          link: { href: "#role-google", label: "See the Google Cloud role" }
+          q: "Does she stay inside her job description?",
+          a: "I have rarely been someone who stays neatly inside a job description. Early in my career, at a post-production studio, a project was falling behind schedule. I had no roto-scoping experience, but I learned on the spot and spent the next several nights helping the animators so we could meet the deadline. At Microsoft, when a colleague became ill just before an event, I flew to another city at short notice, on a Sunday and a public holiday, to make sure it went ahead. Those situations were not in the job description. The work simply needed to get done."
         },
         {
-          q: "How does she work with Sales?",
-          a: "She translates sales priorities into integrated programs that generate pipeline. At Qualtrics she aligns DACH and EMEA field programs with regional sales priorities and pipeline goals, runs executive roundtables and dinners for top priority accounts in partnership with Sales, and presents pipeline performance, insights, and recommendations in the bi-weekly DACH Pipeline Council and QBRs.",
-          link: { href: "#role-qualtrics", label: "See the Qualtrics role" }
+          q: "How does she fix broken processes?",
+          a: "I brought the same operational mindset to Novalnet. I joined in customer support and was quickly moved into Business Operations after identifying where unclear ownership and missing processes were causing leads and customer handovers to fall through the cracks. I mapped and introduced more consistent workflows, trained teams, and helped replace established habits with processes that made the business operate more reliably. I find that kind of work motivating: spotting friction, creating structure, and helping people do their jobs better.",
+          link: { href: "#role-novalnet", label: "See the Novalnet role" }
         },
         {
           q: "How does she use AI?",
-          a: "At Qualtrics she uses generative AI to expand execution capacity, independently building internal event resources and landing pages, sales enablement materials, content, and messaging validation. This website is another example: she described it in plain English, and Devin built it."
+          a: "I am not a software developer, and I would not present myself as one. But I am curious about the technology and comfortable learning by doing. I have used GitHub, Claude, and agentic AI tools to build internal marketing landing pages and small practical projects that I would previously have needed specialist support to deliver. That hands-on curiosity is part of what attracts me to Cognition and to the possibilities of AI-assisted engineering."
         },
         {
-          q: "What would she ship first in DACH?",
-          a: "Her draft day-one plan has four parts: decide where to show up (and where not) by scoring events on senior engineering and IT leader density, priority accounts, cost per qualified opportunity, partner co-host potential, and Sales follow-up capacity; agree a named-account list and tiers with Sales; choose two or three partners for joint programs; and set a measurement baseline with GTM Operations, reviewed monthly with Sales.",
-          link: { href: "#plan", label: "See the day-one plan" }
+          q: "How does she see field marketing?",
+          a: "I understand that effective field marketing is not simply choosing events and generating leads. It is earning the attention and trust of the right customers, working alongside Sales and partners, removing obstacles, and following through until the work creates value. I am comfortable doing the planning and measurement, but equally comfortable handling the practical details that make execution possible."
         },
         {
           q: "Why Cognition?",
-          draft: true,
-          a: "I want to market an autonomous engineering agent to senior engineering leaders. I have marketed technical products to engineers at Microsoft, Google Cloud, and Velo3D, and I want to build a field function from scratch in DACH."
+          a: "What appeals to me about Cognition is the combination of ambition, customer focus, and a willingness to operate beyond traditional boundaries. The line that everyone at Cognition is GTM captures how I have approached my work throughout my career. I would bring an international perspective shaped by US-headquartered technology companies and the realities of building business across DACH and wider EMEA, along with a strong bias toward action. I am looking for a team where initiative matters more than rigid job boundaries, where people take responsibility for outcomes, and where the question is not only what the role requires, but what the business and its customers need next.",
+          link: { href: "#letter", label: "Read the full cover letter" }
         }
       ]
     },
+
+    // Cover letter, shown in full in its own section. One line per paragraph.
+    letter: [
+      "Dear Salima,",
+      "Your story about joining Cognition when it was ten people, being handed a Ramp card, and immediately being asked, “What have you shipped today?” resonated with me. Not because every job should begin in quite that way, but because I recognize the mindset: see what needs doing, take ownership, and make yourself useful. The line that everyone at Cognition is GTM captures how I have approached my work throughout my career.",
+      "I have rarely been someone who stays neatly inside a job description. Early in my career, at a post-production studio, a project was falling behind schedule. I had no roto-scoping experience, but I learned on the spot and spent the next several nights helping the animators so we could meet the deadline. At Microsoft, when a colleague became ill just before an event, I flew to another city at short notice, on a Sunday and a public holiday, to make sure it went ahead. Those situations were not in the job description. The work simply needed to get done.",
+      "That instinct was especially important at Velo3D. As the first and only marketing hire in EMEA, I helped establish the company’s presence in the region from the ground up. That meant much more than campaigns: setting up the office, sourcing furniture and coordinating the space, organizing demo equipment shipments and customs paperwork for trade shows, building relationships with suppliers, industry associations and partners, and creating the marketing infrastructure needed to support a growing business. I enjoy that early-stage environment where there is no established playbook yet and the opportunity is to build one.",
+      "I brought the same operational mindset to Novalnet. I joined in customer support and was quickly moved into Business Operations after identifying where unclear ownership and missing processes were causing leads and customer handovers to fall through the cracks. I mapped and introduced more consistent workflows, trained teams, and helped replace established habits with processes that made the business operate more reliably. I find that kind of work motivating: spotting friction, creating structure, and helping people do their jobs better.",
+      "I am not a software developer, and I would not present myself as one. But I am curious about the technology and comfortable learning by doing. I have used GitHub, Claude, and agentic AI tools to build internal marketing landing pages and small practical projects that I would previously have needed specialist support to deliver. That hands-on curiosity is part of what attracts me to Cognition and to the possibilities of AI-assisted engineering.",
+      "What appeals to me about Cognition is the combination of ambition, customer focus, and a willingness to operate beyond traditional boundaries. I understand that effective field marketing is not simply choosing events and generating leads. It is earning the attention and trust of the right customers, working alongside Sales and partners, removing obstacles, and following through until the work creates value. I am comfortable doing the planning and measurement, but equally comfortable handling the practical details that make execution possible.",
+      "I would bring an international perspective shaped by US-headquartered technology companies and the realities of building business across DACH and wider EMEA, along with a strong bias toward action. I am looking for a team where initiative matters more than rigid job boundaries, where people take responsibility for outcomes, and where the question is not only what the role requires, but what the business and its customers need next. From what you shared about Cognition, that sounds like an environment in which I could make a meaningful contribution.",
+      "Thank you for considering my application. I would welcome the opportunity to speak with you.",
+      "Kind regards",
+      "Lucia Lamar"
+    ],
 
     // Abbreviations explained in tooltips (hover, tap, or Tab to them).
     glossary: {
@@ -388,7 +399,6 @@ window.CV_CONTENT = {
   */
   de: {
     locale: "de-DE",
-    tagline: "B2B-Field-Marketerin, München",
     photo: { alt: "Porträtfoto von Lucia M. Lamar" },
 
     ui: {
@@ -414,7 +424,6 @@ window.CV_CONTENT = {
       filterNone: "Filter zurückgesetzt",
       seeRole: "Zur Position",
       draft: "Entwurf",
-      highlights: "Highlights",
       sidebarLabel: "Profil und Kontakt",
       profileHeading: "Profil",
       contactHeading: "Kontakt",
@@ -425,8 +434,7 @@ window.CV_CONTENT = {
       glossaryTitle: "Glossar der Abkürzungen",
       questionsLabel: "Fragen",
       closeSearch: "Suche schließen",
-      results: "Ergebnisse",
-      footer: "Keine Cookies, kein Tracking, keine Skripte von Drittanbietern."
+      results: "Ergebnisse"
     },
 
     sections: {
@@ -436,7 +444,8 @@ window.CV_CONTENT = {
       plan: "Mein Plan ab Tag eins für DACH und Zentraleuropa",
       roi: "ROI-Rechner für Field Marketing",
       ask: "Fragen zu Lucia",
-      devin: "Mit Devin gebaut"
+      devin: "Mit Devin gebaut",
+      letter: "Anschreiben"
     },
     navLabels: {
       plan: "Plan ab Tag eins",
@@ -611,36 +620,14 @@ window.CV_CONTENT = {
     },
 
     ask: {
-      intro: "Wählen Sie eine Frage. Die Antworten beruhen ausschließlich auf meinem Lebenslauf.",
+      intro: "Wählen Sie eine Frage. Die Antworten sind Zitate aus meinem Anschreiben (auf Englisch).",
       questions: [
-        {
-          q: "Was hat sie von Grund auf aufgebaut?",
-          a: "Bei Velo3D wurde Lucia als erste und einzige EMEA-Marketerin für ein Deep-Tech-Startup aus dem Silicon Valley eingestellt, das nach Europa expandierte. Sie baute die regionale Marketingfunktion und Marktpräsenz von Grund auf auf: Die marketinggenerierte Pipeline wuchs um das 3,5-Fache, und der Marketing-Anteil am Umsatz stieg von 0 % auf rund 40 %.",
-          link: { label: "Zur Position bei Velo3D" }
-        },
-        {
-          q: "Wie arbeitet sie mit Partnern?",
-          a: "Partner-Marketing zieht sich durch ihre gesamte Laufbahn. Bei Google Cloud unterstützte sie regionale Systemintegrations-Partner in EMEA; eine sechsmonatige IDG-Cloud-Hub-Kampagne generierte über 1000 SQLs, und sie unterstützte die MDF-Planung sowie Campaign-in-a-Box-Assets für die Umsetzung durch Partner. Bei Microsoft verantwortete sie das Azure Sphere Train-the-Trainer-Programm, baute Partnerkanäle und Co-Selling aus und brachte Partnerlösungen in den One-Commercial-Partner-Katalog von Microsoft.",
-          link: { label: "Zur Position bei Google Cloud" }
-        },
-        {
-          q: "Wie arbeitet sie mit dem Vertrieb?",
-          a: "Sie übersetzt Vertriebsprioritäten in integrierte Programme, die Pipeline generieren. Bei Qualtrics stimmt sie Field-Programme für DACH und EMEA auf regionale Vertriebsprioritäten und Pipeline-Ziele ab, veranstaltet gemeinsam mit dem Vertrieb Executive Roundtables und Dinner für Top-Prioritäts-Accounts und präsentiert Pipeline-Performance, Erkenntnisse und Empfehlungen im zweiwöchentlichen DACH Pipeline Council und in QBRs.",
-          link: { label: "Zur Position bei Qualtrics" }
-        },
-        {
-          q: "Wie nutzt sie KI?",
-          a: "Bei Qualtrics nutzt sie generative KI, um ihre Umsetzungskapazität zu erweitern, und erstellt eigenständig interne Event-Ressourcen und Landingpages, Sales-Enablement-Materialien, Content und die Validierung von Botschaften. Diese Website ist ein weiteres Beispiel: Sie hat sie in einfachem Englisch beschrieben, und Devin hat sie gebaut."
-        },
-        {
-          q: "Was würde sie in DACH zuerst umsetzen?",
-          a: "Ihr Plan-Entwurf ab Tag eins hat vier Teile: entscheiden, wo sie präsent ist (und wo nicht), indem Events nach Dichte an Senior-Engineering- und IT-Führungskräften, Prioritäts-Accounts, Kosten pro qualifizierter Opportunity, Co-Hosting-Potenzial mit Partnern und Follow-up-Kapazität im Vertrieb bewertet werden; eine Liste benannter Accounts und Tiers mit dem Vertrieb abstimmen; zwei oder drei Partner für gemeinsame Programme auswählen; und mit GTM Operations eine Mess-Baseline festlegen, die monatlich mit dem Vertrieb überprüft wird.",
-          link: { label: "Zum Plan ab Tag eins" }
-        },
-        {
-          q: "Warum Cognition?",
-          a: "Ich möchte einen autonomen Engineering-Agenten bei Senior-Engineering-Führungskräften vermarkten. Ich habe bei Microsoft, Google Cloud und Velo3D technische Produkte für Engineers vermarktet und möchte in DACH eine Field-Funktion von Grund auf aufbauen."
-        }
+        { q: "Was hat sie von Grund auf aufgebaut?", link: { label: "Zur Position bei Velo3D" } },
+        { q: "Bleibt sie innerhalb ihrer Stellenbeschreibung?" },
+        { q: "Wie behebt sie fehlende Prozesse?", link: { label: "Zur Position bei Novalnet" } },
+        { q: "Wie nutzt sie KI?" },
+        { q: "Wie versteht sie Field Marketing?" },
+        { q: "Warum Cognition?", link: { label: "Zum vollständigen Anschreiben" } }
       ]
     },
 
