@@ -213,7 +213,7 @@ window.CV_CONTENT = {
     // "Ask about Lucia" quick answers. Only facts from the CV.
     // Set draft: false once you have edited an answer marked as draft.
     ask: {
-      intro: "Pick one of Cognition’s team values. The answers are quoted from my cover letter.",
+      intro: "Pick one of Cognition’s team values for an example of how I embody them.",
       questions: [
         {
           q: "It’s fun being on the Avengers",
@@ -226,7 +226,7 @@ window.CV_CONTENT = {
         },
         {
           q: "Correctness over comfort",
-          a: "I am not a software developer, and I would not present myself as one. But I am curious about the technology and comfortable learning by doing. I have used GitHub, Claude, and agentic AI tools to build internal marketing landing pages and small practical projects that I would previously have needed specialist support to deliver. That hands-on curiosity is part of what attracts me to Cognition and to the possibilities of AI-assisted engineering."
+          a: "At Velo3D, the US roadshow format failed in EMEA, so I told my manager we should stop and created Academies instead. The Aerospace Academy brought the German space ecosystem together to network and see our solutions in action, and it worked. At Qualtrics, I pushed back on a trade show our team loves because the data showed poor ROI. I would rather have an uncomfortable conversation early than keep funding something that is not working."
         },
         {
           q: "Everyone is GTM",
@@ -239,7 +239,7 @@ window.CV_CONTENT = {
         },
         {
           q: "Every second counts",
-          a: "I would bring an international perspective shaped by US-headquartered technology companies and the realities of building business across DACH and wider EMEA, along with a strong bias toward action. I am looking for a team where initiative matters more than rigid job boundaries, where people take responsibility for outcomes, and where the question is not only what the role requires, but what the business and its customers need next. From what you shared about Cognition, that sounds like an environment in which I could make a meaningful contribution.",
+          a: "AI is moving faster than any technology I have worked with, and I want to build alongside the companies shaping it. Speed is how I already work. At Velo3D I was the only marketer in EMEA running about 30 events a year, so I could not wait for resources or the perfect plan. I tested, changed what was not working, and moved on, as I did with the roadshows. At Qualtrics, I use generative AI to build what I need myself instead of waiting, like an internal global events calendar and landing page so Sales always knows what is happening. I am fascinated by what Cognition is building, and I plan to keep up with its pace.",
           link: { href: "#letter", label: "Read the full cover letter" }
         }
       ]
