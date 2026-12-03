@@ -4,13 +4,16 @@
 
   var C = window.CV_CONTENT && window.CV_CONTENT.en;
   if (!C) return;
+  var UI = C.ui || {};
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   var ICONS = {
     pin: '<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>',
     mail: '<path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.9l8 5.5 8-5.5V7h-.4L12 12.2z"/>',
     linkedin: '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5z"/>',
     download: '<path d="M11 3h2v9.6l3.3-3.3 1.4 1.4L12 16.4l-5.7-5.7 1.4-1.4 3.3 3.3V3zM4 19h16v2H4v-2z"/>',
-    link: '<path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM7.8 20a4.8 4.8 0 0 1-3.4-8.2l2.8-2.8 1.4 1.4-2.8 2.8a2.8 2.8 0 1 0 4 4l2.8-2.8 1.4 1.4-2.8 2.8A4.8 4.8 0 0 1 7.8 20zm9-5.6-1.4-1.4 2.8-2.8a2.8 2.8 0 1 0-4-4l-2.8 2.8L10 7.6l2.8-2.8a4.8 4.8 0 0 1 6.8 6.8l-2.8 2.8z"/>'
+    link: '<path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM7.8 20a4.8 4.8 0 0 1-3.4-8.2l2.8-2.8 1.4 1.4-2.8 2.8a2.8 2.8 0 1 0 4 4l2.8-2.8 1.4 1.4-2.8 2.8A4.8 4.8 0 0 1 7.8 20zm9-5.6-1.4-1.4 2.8-2.8a2.8 2.8 0 1 0-4-4l-2.8 2.8L10 7.6l2.8-2.8a4.8 4.8 0 0 1 6.8 6.8l-2.8 2.8z"/>',
+    chevron: '<path d="M12 15.4 5.3 8.7l1.4-1.4 5.3 5.3 5.3-5.3 1.4 1.4z"/>'
   };
 
   function icon(name) {
@@ -22,12 +25,22 @@
     });
   }
   function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function linkedinUrl() { return "https://www." + C.contact.linkedin.replace(/^https?:\/\/(www\.)?/, ""); }
+  function t(key, fallback) { return UI[key] != null ? UI[key] : fallback; }
 
   /* ---------- Simple text fields ---------- */
-  document.querySelectorAll("[data-field]").forEach(function (el) {
+  $$("[data-field]").forEach(function (el) {
     var v = C[el.getAttribute("data-field")];
     if (typeof v === "string") el.textContent = v;
+  });
+  $$("[data-ui]").forEach(function (el) {
+    var v = UI[el.getAttribute("data-ui")];
+    if (typeof v === "string") el.textContent = v;
+  });
+  $$("[data-section-title]").forEach(function (el) {
+    var v = C.sections && C.sections[el.getAttribute("data-section-title")];
+    if (v) el.textContent = v;
   });
 
   /* ---------- Photo ---------- */
@@ -41,8 +54,8 @@
   /* ---------- Contact ---------- */
   $("#contact-list").innerHTML =
     "<li>" + icon("pin") + "<span>" + esc(C.contact.location) + "</span></li>" +
-    '<li>' + icon("mail") + '<a href="mailto:' + esc(C.contact.email) + '">' + esc(C.contact.email) + "</a></li>" +
-    '<li>' + icon("linkedin") + '<a href="' + esc(linkedinUrl()) + '" target="_blank" rel="noopener noreferrer">' + esc(C.contact.linkedin) + "</a></li>";
+    "<li>" + icon("mail") + '<a href="mailto:' + esc(C.contact.email) + '">' + esc(C.contact.email) + "</a></li>" +
+    "<li>" + icon("linkedin") + '<a href="' + esc(linkedinUrl()) + '" target="_blank" rel="noopener noreferrer">' + esc(C.contact.linkedin) + "</a></li>";
 
   /* ---------- Languages & skills ---------- */
   $("#languages-list").innerHTML = C.languages.map(function (l) {
@@ -53,21 +66,31 @@
     return '<div class="skill-group"><h3>' + esc(g.group) + "</h3><p>" + esc(g.items) + "</p></div>";
   }).join("");
 
+  /* Skills start collapsed on phones (summary stays tappable), open on desktop */
+  var skillsDetails = $("#skills-details");
+  var narrow = window.matchMedia("(max-width: 900px)");
+  if (skillsDetails) {
+    skillsDetails.open = !narrow.matches;
+    var onWidth = function () { if (!narrow.matches) skillsDetails.open = true; };
+    if (narrow.addEventListener) narrow.addEventListener("change", onWidth);
+    window.addEventListener("beforeprint", function () { skillsDetails.open = true; });
+  }
+
   /* ---------- Action buttons ---------- */
   $("#actions").innerHTML =
-    '<a class="btn btn-primary" href="' + esc(C.cvPdf) + '" download>' + icon("download") + "Download CV (PDF)</a>" +
-    '<button type="button" class="btn" id="copy-link">' + icon("link") + '<span>Copy link</span></button>' +
-    '<a class="btn" href="mailto:' + esc(C.contact.email) + '">' + icon("mail") + "Email me</a>" +
-    '<a class="btn" href="' + esc(linkedinUrl()) + '" target="_blank" rel="noopener noreferrer">' + icon("linkedin") + "LinkedIn</a>" +
+    '<a class="btn btn-primary" href="' + esc(C.cvPdf) + '" download>' + icon("download") + esc(t("downloadCv", "Download CV (PDF)")) + "</a>" +
+    '<button type="button" class="btn" id="copy-link">' + icon("link") + "<span>" + esc(t("copyLink", "Copy link")) + "</span></button>" +
+    '<a class="btn" href="mailto:' + esc(C.contact.email) + '">' + icon("mail") + esc(t("emailMe", "Email me")) + "</a>" +
+    '<a class="btn" href="' + esc(linkedinUrl()) + '" target="_blank" rel="noopener noreferrer">' + icon("linkedin") + esc(t("linkedin", "LinkedIn")) + "</a>" +
     '<span class="visually-hidden" role="status" aria-live="polite" id="copy-status"></span>';
 
   $("#copy-link").addEventListener("click", function () {
-    var btn = this, label = btn.querySelector("span");
+    var label = this.querySelector("span");
     var url = location.href.split("#")[0];
     function done(ok) {
-      label.textContent = ok ? "Link copied" : "Copy failed";
-      $("#copy-status").textContent = ok ? "Link copied to clipboard" : "Could not copy the link";
-      setTimeout(function () { label.textContent = "Copy link"; }, 2000);
+      label.textContent = ok ? t("linkCopied", "Link copied") : t("copyFailed", "Copy failed");
+      $("#copy-status").textContent = label.textContent;
+      setTimeout(function () { label.textContent = t("copyLink", "Copy link"); }, 2000);
     }
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
@@ -80,18 +103,142 @@
     }
   });
 
-  /* ---------- Experience ---------- */
-  $("#experience-list").innerHTML = C.experience.map(function (r) {
-    return '<article class="role" id="role-' + esc(r.id) + '">' +
+  /* ---------- Key numbers ---------- */
+  function formatNumber(n, decimals) {
+    return n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  }
+  var numbersList = $("#numbers-list");
+  if (numbersList && C.keyNumbers) {
+    numbersList.innerHTML = C.keyNumbers.map(function (k, i) {
+      var finalText = (k.prefix || "") + formatNumber(k.value, k.decimals || 0) + (k.suffix || "");
+      return '<li><a class="number-card" href="#role-' + esc(k.role) + '" data-role="' + esc(k.role) + '">' +
+        '<span class="visually-hidden">' + esc(finalText) + " " + esc(k.label) + "</span>" +
+        '<span class="number-value" aria-hidden="true" data-index="' + i + '">' + esc(finalText) + "</span>" +
+        '<span class="number-label" aria-hidden="true">' + esc(k.label) + "</span>" +
+        '<span class="number-link" aria-hidden="true">' + esc(t("seeRole", "See role")) + " →</span>" +
+        "</a></li>";
+    }).join("");
+
+    var animateCounters = function () {
+      $$(".number-value", numbersList).forEach(function (el) {
+        var k = C.keyNumbers[+el.getAttribute("data-index")];
+        var start = null, duration = 1300;
+        function frame(ts) {
+          if (start === null) start = ts;
+          var p = Math.min(1, (ts - start) / duration);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = (k.prefix || "") + formatNumber(k.value * eased, k.decimals || 0) + (k.suffix || "");
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      });
+    };
+    if (!reduceMotion.matches && "IntersectionObserver" in window) {
+      $$(".number-value", numbersList).forEach(function (el) {
+        var k = C.keyNumbers[+el.getAttribute("data-index")];
+        el.textContent = (k.prefix || "") + formatNumber(0, k.decimals || 0) + (k.suffix || "");
+      });
+      var counterObserver = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) {
+          counterObserver.disconnect();
+          animateCounters();
+        }
+      }, { threshold: 0.35 });
+      counterObserver.observe(numbersList);
+    }
+  }
+
+  /* ---------- Experience (expand / collapse) ---------- */
+  $("#experience-list").innerHTML = C.experience.map(function (r, i) {
+    var open = i === 0;
+    return '<article class="role' + (open ? " open" : "") + '" id="role-' + esc(r.id) + '">' +
       '<p class="role-meta"><span>' + esc(r.dates) + "</span><span>" + esc(r.location) + "</span></p>" +
       '<div class="role-body">' +
-        '<h3 class="role-title">' + esc(r.title) + "</h3>" +
-        '<p class="role-company">' + esc(r.company) + " | " + esc(r.industry) + "</p>" +
-        '<ul class="bullets">' + r.bullets.map(function (b) {
-          return '<li data-tags="' + esc((b.tags || []).join(" ")) + '">' + esc(b.text) + "</li>";
-        }).join("") + "</ul>" +
+        '<h3 class="role-title"><button type="button" class="role-toggle" aria-expanded="' + open + '" aria-controls="panel-' + esc(r.id) + '">' +
+          '<span class="role-title-text">' + esc(r.title) + "</span>" +
+          '<span class="chevron">' + icon("chevron") + "</span>" +
+        "</button></h3>" +
+        '<p class="role-company">' + esc(r.company) + " | " + esc(r.industry) +
+          '<span class="role-count" aria-hidden="true">· ' + r.bullets.length + " highlights</span></p>" +
+        '<div class="role-panel" id="panel-' + esc(r.id) + '"><div class="role-panel-inner">' +
+          '<ul class="bullets">' + r.bullets.map(function (b) {
+            return '<li data-tags="' + esc((b.tags || []).join(" ")) + '">' + esc(b.text) + "</li>";
+          }).join("") + "</ul>" +
+        "</div></div>" +
       "</div></article>";
   }).join("");
+
+  var expandAllBtn = $("#expand-all");
+  function setRole(role, open) {
+    role.classList.toggle("open", open);
+    $(".role-toggle", role).setAttribute("aria-expanded", String(open));
+  }
+  function syncExpandAll() {
+    var roles = $$(".role");
+    var allOpen = roles.every(function (r) { return r.classList.contains("open"); });
+    expandAllBtn.textContent = allOpen ? t("collapseAll", "Collapse all") : t("expandAll", "Expand all");
+    expandAllBtn.setAttribute("aria-pressed", String(allOpen));
+  }
+  $("#experience-list").addEventListener("click", function (e) {
+    var btn = e.target.closest(".role-toggle");
+    if (!btn) return;
+    var role = btn.closest(".role");
+    setRole(role, !role.classList.contains("open"));
+    syncExpandAll();
+  });
+  expandAllBtn.addEventListener("click", function () {
+    var open = expandAllBtn.getAttribute("aria-pressed") !== "true";
+    $$(".role").forEach(function (r) { setRole(r, open); });
+    syncExpandAll();
+  });
+  syncExpandAll();
+
+  /* ---------- Skill filter ---------- */
+  var activeTags = [];
+  var filterTags = $("#filter-tags"), filterClear = $("#filter-clear"), filterStatus = $("#filter-status");
+  $("#filter-label").textContent = t("filterLabel", "Highlight by skill:");
+  filterClear.textContent = t("clearFilter", "Clear");
+  filterTags.innerHTML = (C.skillFilters || []).map(function (f) {
+    return '<button type="button" class="chip" aria-pressed="false" data-tag="' + esc(f.tag) + '">' + esc(f.label) + "</button>";
+  }).join("");
+
+  function applyFilter() {
+    var exp = $("#experience");
+    var on = activeTags.length > 0;
+    exp.classList.toggle("filtering", on);
+    filterClear.hidden = !on;
+    var count = 0;
+    $$(".role").forEach(function (role) {
+      var any = false;
+      $$(".bullets li", role).forEach(function (li) {
+        var tags = (li.getAttribute("data-tags") || "").split(" ");
+        var match = on && activeTags.some(function (tag) { return tags.indexOf(tag) !== -1; });
+        li.classList.toggle("match", match);
+        if (match) { any = true; count++; }
+      });
+      role.classList.toggle("no-match", on && !any);
+      if (on && any) setRole(role, true);
+    });
+    syncExpandAll();
+    filterStatus.textContent = on ? t("filterStatus", "{n} matching bullets highlighted").replace("{n}", count) : t("filterNone", "Filter cleared");
+  }
+  filterTags.addEventListener("click", function (e) {
+    var chip = e.target.closest(".chip");
+    if (!chip) return;
+    var tag = chip.getAttribute("data-tag");
+    var pressed = chip.getAttribute("aria-pressed") === "true";
+    chip.setAttribute("aria-pressed", String(!pressed));
+    if (pressed) activeTags = activeTags.filter(function (x) { return x !== tag; });
+    else activeTags.push(tag);
+    applyFilter();
+  });
+  filterClear.addEventListener("click", function () {
+    activeTags = [];
+    $$(".chip", filterTags).forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+    applyFilter();
+    var first = $(".chip", filterTags);
+    if (first) first.focus();
+  });
 
   /* ---------- Education ---------- */
   $("#education-list").innerHTML = C.education.map(function (e) {
@@ -103,4 +250,158 @@
         '<ul class="bullets"><li>' + esc(e.note) + "</li></ul>" +
       "</div></article>";
   }).join("");
+
+  /* ---------- Jump to a section or role ---------- */
+  function jumpTo(id) {
+    var target = document.getElementById(id);
+    if (!target) return;
+    if (target.classList.contains("role")) { setRole(target, true); syncExpandAll(); }
+    target.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
+    var focusEl = target.classList.contains("role") ? $(".role-toggle", target) : target.querySelector("h2");
+    if (focusEl) {
+      if (!focusEl.hasAttribute("tabindex") && focusEl.tagName === "H2") focusEl.setAttribute("tabindex", "-1");
+      focusEl.focus({ preventScroll: true });
+    }
+    target.classList.remove("flash"); void target.offsetWidth; target.classList.add("flash");
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || a.classList.contains("skip-link")) return;
+    var id = a.getAttribute("href").slice(1);
+    if (!id || !document.getElementById(id)) return;
+    e.preventDefault();
+    jumpTo(id);
+  });
+
+  /* ---------- Sticky section navigation ---------- */
+  var navSections = $$("section[data-nav]");
+  var navList = $("#section-nav-list");
+  $("#section-nav").setAttribute("aria-label", t("navLabel", "Sections"));
+  navList.innerHTML = navSections.map(function (s) {
+    var h = $("h2", s);
+    return '<li><a href="#' + s.id + '">' + esc(h ? h.textContent : s.id) + "</a></li>";
+  }).join("");
+  var navLinks = $$("a", navList);
+  function setCurrent(id) {
+    navLinks.forEach(function (a) {
+      var on = a.getAttribute("href") === "#" + id;
+      if (on) {
+        a.setAttribute("aria-current", "true");
+        var ul = navList, left = a.offsetLeft - 16;
+        if (left < ul.scrollLeft || a.offsetLeft + a.offsetWidth > ul.scrollLeft + ul.clientWidth) ul.scrollLeft = left;
+      } else a.removeAttribute("aria-current");
+    });
+  }
+  function updateCurrent() {
+    var navH = $("#section-nav").offsetHeight + 24;
+    var current = navSections[0] && navSections[0].id;
+    navSections.forEach(function (s) { if (s.getBoundingClientRect().top - navH <= 0) current = s.id; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && navSections.length) current = navSections[navSections.length - 1].id;
+    setCurrent(current);
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; updateCurrent(); }); }
+  }, { passive: true });
+  updateCurrent();
+
+  /* ---------- Command palette (Ctrl/Cmd + K or "/") ---------- */
+  var palette = $("#palette"), pInput = $("#palette-input"), pList = $("#palette-list");
+  var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  $("#search-kbd").textContent = isMac ? "⌘K" : "Ctrl K";
+  $(".search-label").textContent = t("search", "Search");
+  $("#palette-title").textContent = t("searchTitle", "Jump to a section or role");
+  pInput.placeholder = t("searchPlaceholder", "Type to search sections and roles…");
+  pInput.setAttribute("aria-label", t("searchTitle", "Jump to a section or role"));
+  $("#palette-hint").textContent = t("searchHint", "Use ↑ ↓ to move, Enter to open, Esc to close");
+
+  function paletteItems() {
+    var items = navSections.map(function (s) {
+      var h = $("h2", s);
+      return { id: s.id, label: h ? h.textContent : s.id, sub: "", group: t("groupSections", "Sections") };
+    });
+    C.experience.forEach(function (r) {
+      items.push({ id: "role-" + r.id, label: r.title, sub: r.company + " · " + r.dates, group: t("groupRoles", "Roles") });
+    });
+    return items;
+  }
+  var results = [], selected = 0, lastFocus = null;
+  function renderPalette() {
+    var q = pInput.value.trim().toLowerCase();
+    results = paletteItems().filter(function (it) {
+      return !q || (it.label + " " + it.sub).toLowerCase().indexOf(q) !== -1;
+    });
+    if (selected >= results.length) selected = Math.max(0, results.length - 1);
+    if (!results.length) {
+      pList.innerHTML = '<li class="palette-empty" role="presentation">' + esc(t("noResults", "No matches")) + "</li>";
+      pInput.removeAttribute("aria-activedescendant");
+      return;
+    }
+    var html = "", group = null;
+    results.forEach(function (it, i) {
+      if (it.group !== group) { group = it.group; html += '<li class="palette-group" role="presentation">' + esc(group) + "</li>"; }
+      html += '<li class="palette-item" role="option" id="pi-' + i + '" data-i="' + i + '" aria-selected="' + (i === selected) + '">' +
+        "<span>" + esc(it.label) + "</span>" + (it.sub ? "<small>" + esc(it.sub) + "</small>" : "") + "</li>";
+    });
+    pList.innerHTML = html;
+    pInput.setAttribute("aria-activedescendant", "pi-" + selected);
+    var sel = document.getElementById("pi-" + selected);
+    if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest" });
+  }
+  function openPalette() {
+    if (palette.open) return;
+    lastFocus = document.activeElement;
+    pInput.value = ""; selected = 0; renderPalette();
+    if (palette.showModal) palette.showModal(); else palette.setAttribute("open", "");
+    pInput.focus();
+  }
+  function closePalette(restoreFocus) {
+    if (!palette.open) return;
+    if (palette.close) palette.close(); else palette.removeAttribute("open");
+    if (restoreFocus !== false && lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function choose(i) {
+    var it = results[i];
+    if (!it) return;
+    closePalette(false);
+    jumpTo(it.id);
+  }
+  $("#open-palette").addEventListener("click", openPalette);
+  $("#palette-close").addEventListener("click", function () { closePalette(); });
+  palette.addEventListener("click", function (e) { if (e.target === palette) closePalette(); });
+  palette.addEventListener("cancel", function (e) { e.preventDefault(); closePalette(); });
+  pInput.addEventListener("input", function () { selected = 0; renderPalette(); });
+  pInput.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); selected = (selected + 1) % Math.max(1, results.length); renderPalette(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); selected = (selected - 1 + results.length) % Math.max(1, results.length); renderPalette(); }
+    else if (e.key === "Enter") { e.preventDefault(); choose(selected); }
+    else if (e.key === "Escape") { e.preventDefault(); closePalette(); }
+  });
+  pList.addEventListener("click", function (e) {
+    var li = e.target.closest(".palette-item");
+    if (li) choose(+li.getAttribute("data-i"));
+  });
+  pList.addEventListener("mousemove", function (e) {
+    var li = e.target.closest(".palette-item");
+    if (li && +li.getAttribute("data-i") !== selected) { selected = +li.getAttribute("data-i"); renderPalette(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target.tagName || "").toLowerCase();
+    var typing = tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable;
+    if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      if (palette.open) closePalette(); else openPalette();
+    } else if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      openPalette();
+    }
+  });
+
+  /* Open the right role if the page is loaded with a #role-… link */
+  if (location.hash && document.getElementById(location.hash.slice(1))) {
+    var initial = document.getElementById(location.hash.slice(1));
+    if (initial.classList.contains("role")) { setRole(initial, true); syncExpandAll(); }
+    setTimeout(function () { initial.scrollIntoView(); }, 0);
+  }
 })();
