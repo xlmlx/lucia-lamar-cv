@@ -44,19 +44,6 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
   }
-  var GLOSSARY = C.glossary || null;
-  var termRe = GLOSSARY ? new RegExp("\\b(" + Object.keys(GLOSSARY).join("|") + ")(s?)\\b", "g") : null;
-  var tipCount = 0;
-  /* Escaped text with glossary abbreviations turned into accessible tooltips */
-  function terms(s) {
-    var html = esc(s);
-    if (!termRe) return html;
-    return html.replace(termRe, function (m, abbr, plural) {
-      var id = "tip-" + (++tipCount);
-      return '<span class="term"><button type="button" class="term-btn" aria-expanded="false" aria-describedby="' + id + '">' + abbr + plural + "</button>" +
-        '<span class="term-tip" role="tooltip" id="' + id + '">' + esc(GLOSSARY[abbr]) + "</span></span>";
-    });
-  }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function linkedinUrl() { return "https://www." + C.contact.linkedin.replace(/^https?:\/\/(www\.)?/, ""); }
@@ -198,7 +185,7 @@
         '<p class="role-company">' + esc(r.company) + " | " + esc(r.industry) + "</p>" +
         '<div class="role-panel" id="panel-' + esc(r.id) + '"><div class="role-panel-inner">' +
           '<ul class="bullets">' + r.bullets.map(function (b) {
-            return '<li data-tags="' + esc((b.tags || []).join(" ")) + '">' + terms(b.text) + "</li>";
+            return '<li data-tags="' + esc((b.tags || []).join(" ")) + '">' + esc(b.text) + "</li>";
           }).join("") + "</ul>" +
         "</div></div>" +
       "</div></article>";
@@ -306,7 +293,7 @@
       answerEl.hidden = false;
       answerEl.innerHTML =
         '<p class="ask-q">' + esc(q.q) + (q.draft ? ' <span class="draft-badge">' + esc(t("draft", "Draft")) + "</span>" : "") + "</p>" +
-        '<p class="ask-a">' + terms(q.a) + "</p>" +
+        '<p class="ask-a">' + esc(q.a) + "</p>" +
         (q.link ? '<p><a class="text-link" href="' + esc(q.link.href) + '">' + esc(q.link.label) + " →</a></p>" : "");
       answerEl.classList.remove("flash"); void answerEl.offsetWidth; answerEl.classList.add("flash");
     });
@@ -325,65 +312,12 @@
         ? '<a class="text-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + " →</a>"
         : '<span class="link-placeholder">' + esc(l.label) + ": " + esc(dv.linkPlaceholder) + "</span>") + "</li>";
     }).join("");
-    $("#devin-learned-title").innerHTML = esc(dv.learnedTitle) +
-      (dv.learnedDraft ? ' <span class="draft-badge">' + esc(t("draft", "Draft")) + "</span>" : "");
-    $("#devin-learned").innerHTML = dv.learned.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
   }
 
   /* ---------- Cover letter ---------- */
   if (C.letter && $("#letter-body")) {
-    $("#letter-body").innerHTML = C.letter.map(function (p) { return "<p>" + terms(p) + "</p>"; }).join("");
+    $("#letter-body").innerHTML = C.letter.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
   } else if ($("#letter")) $("#letter").remove();
-
-  /* ---------- Glossary list (footer) ---------- */
-  if (GLOSSARY && $("#glossary-list")) {
-    $("#glossary-list").innerHTML = Object.keys(GLOSSARY).map(function (k) {
-      return "<div><dt>" + esc(k) + "</dt><dd>" + esc(GLOSSARY[k]) + "</dd></div>";
-    }).join("");
-  }
-
-  /* ---------- Glossary tooltips ---------- */
-  function placeTip(term) {
-    var tip = $(".term-tip", term);
-    if (!tip) return;
-    tip.style.setProperty("--shift", "0px");
-    var r = tip.getBoundingClientRect(), pad = 8, shift = 0, vw = document.documentElement.clientWidth;
-    if (r.left < pad) shift = pad - r.left;
-    else if (r.right > vw - pad) shift = vw - pad - r.right;
-    tip.style.setProperty("--shift", shift + "px");
-  }
-  function closeTips(except) {
-    $$(".term.pinned").forEach(function (x) {
-      if (x !== except) { x.classList.remove("pinned"); $(".term-btn", x).setAttribute("aria-expanded", "false"); }
-    });
-  }
-  document.addEventListener("mouseover", function (e) {
-    var term = e.target.closest && e.target.closest(".term");
-    if (term) { term.classList.remove("dismissed"); placeTip(term); }
-  });
-  document.addEventListener("focusin", function (e) {
-    var term = e.target.closest && e.target.closest(".term");
-    if (term) { term.classList.remove("dismissed"); placeTip(term); }
-  });
-  document.addEventListener("focusout", function (e) {
-    var term = e.target.closest && e.target.closest(".term");
-    if (term && !term.contains(e.relatedTarget)) { term.classList.remove("pinned"); $(".term-btn", term).setAttribute("aria-expanded", "false"); }
-  });
-  document.addEventListener("click", function (e) {
-    var btn = e.target.closest(".term-btn");
-    if (!btn) { closeTips(); return; }
-    var term = btn.parentNode, on = !term.classList.contains("pinned");
-    closeTips(term);
-    term.classList.toggle("pinned", on);
-    term.classList.remove("dismissed");
-    btn.setAttribute("aria-expanded", String(on));
-    placeTip(term);
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape") return;
-    $$(".term").forEach(function (x) { x.classList.add("dismissed"); });
-    closeTips();
-  });
 
   /* ---------- Language switch ---------- */
   if (LANGS.length > 1 && $("#lang-switch")) {

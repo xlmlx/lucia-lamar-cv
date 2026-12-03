@@ -2,7 +2,7 @@
 @page { size: A4; margin: 0; }
 html, body { background: #fff !important; font-size: 7.5pt; line-height: 1.22; }
 * { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none !important; transition: none !important; animation: none !important; }
-.skip-link, .actions, .site-footer, .no-print, noscript { display: none !important; }
+.skip-link, .actions, .no-print, noscript { display: none !important; }
 .page { display: grid !important; grid-template-columns: 57mm 1fr !important; height: 297mm; overflow: hidden; }
 .sidebar { position: static !important; height: auto !important; overflow: visible !important; padding: 9mm 5mm !important; background: #111 !important; color: #fff !important; }
 .sidebar a { color: #fff !important; text-decoration: none; }
@@ -41,7 +41,5 @@ a[href]::after { content: none !important; }
 .side-details > summary::after { content: none !important; }
 
 .extra { display: none !important; }
-.lang-switch, .draft-notice, .glossary { display: none !important; }
-.term-tip { display: none !important; }
-.term-btn { text-decoration: none !important; color: inherit !important; }
+.lang-switch, .draft-notice { display: none !important; }
 #letter { display: none !important; }

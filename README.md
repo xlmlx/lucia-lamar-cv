@@ -43,19 +43,15 @@ You never need to "redeploy" by hand. Saving (committing) a change to the `main`
 | --- | --- |
 | Key number cards | `keyNumbers` |
 | Skill filter buttons | `skillFilters` |
-| "Ask about Lucia" questions and answers (quoted from the cover letter) | `ask` |
+| "Ask about Lucia": one button per Cognition team value, answers quoted from the cover letter | `ask` |
 | Cover letter section (one line per paragraph) | `letter` |
 | Short names in the top menu | `navLabels` |
-| Abbreviation explanations (dotted underline, e.g. ABM) | `glossary` |
 | "Built with Devin" text, four steps, and links | `devin` |
-| "What I learned" bullets | `devin` → `learned` |
 | German version (all of it) | `de`, at the bottom of the file |
 
 **"Ask about Lucia" answers are exact sentences from your cover letter.** If you change the letter in `letter`, update the matching answers in `ask` too. To hide the cover letter section, delete the whole `letter: [ … ],` block.
 
-**Abbreviations (glossary).** Any abbreviation listed under `glossary` (GTM, ABM, MDF, MQL, SQL, RSI, SA, QBR, ICP, ROI) automatically gets a dotted underline wherever it appears in your experience bullets, answers, and cover letter. Hovering, tapping, or tabbing to it shows the explanation; the full list is at the bottom of the page. To change an explanation, edit its text.
-
-**"Built with Devin".** In `devin`, edit `intro`, the four `steps`, and the three `learned` bullets. To add your Devin session link, paste it between the quotation marks of `url: ""` next to `label: "Devin session"`. Until then the site shows "link coming soon". When you are happy with the "What I learned" bullets, change `learnedDraft: true` to `learnedDraft: false` to remove the yellow "Draft" label.
+**"Built with Devin".** In `devin`, edit `intro` and the four `steps`. To add your Devin session link, paste it between the quotation marks of `url: ""` next to `label: "Devin session"`. Until then the site shows "link coming soon".
 
 **German version (EN/DE switch).** The DE button opens the German version (the address ends in `?lang=de`). It is a draft translation for you to review. Edit the German text in the `de` part at the bottom of `content.js`. Anything not translated there is shown in English, so names, numbers, and links only need to be changed once, in the English part. When you have reviewed the German text, delete the text between the quotation marks of `draftNotice: "…"` in the `de` part (keep the quotation marks) to remove the yellow notice.
 
