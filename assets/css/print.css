@@ -39,3 +39,5 @@ a[href]::after { content: none !important; }
 .filtering .role .role-title-text, .filtering .role .role-company { opacity: 1 !important; }
 .role-company { margin-bottom: 0.8mm !important; }
 .side-details > summary::after { content: none !important; }
+
+.extra { display: none !important; }

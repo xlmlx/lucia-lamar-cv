@@ -251,6 +251,168 @@
       "</div></article>";
   }).join("");
 
+  /* ---------- Day-one plan (tabs) ---------- */
+  var plan = C.plan;
+  if (plan && $("#plan-tabs")) {
+    $("#plan-note").textContent = plan.note;
+    var tabsEl = $("#plan-tabs");
+    tabsEl.innerHTML =
+      '<div class="tab-list" role="tablist" aria-labelledby="h-plan">' +
+      plan.tabs.map(function (tab, i) {
+        return '<button type="button" role="tab" class="tab" id="tab-' + i + '" aria-controls="tabpanel-' + i + '" aria-selected="' + (i === 0) + '"' + (i === 0 ? "" : ' tabindex="-1"') + ">" +
+          '<span class="tab-num" aria-hidden="true">' + (i + 1) + "</span>" + esc(tab.label) + "</button>";
+      }).join("") + "</div>" +
+      plan.tabs.map(function (tab, i) {
+        return '<div class="tab-panel" role="tabpanel" id="tabpanel-' + i + '" aria-labelledby="tab-' + i + '" tabindex="0"' + (i === 0 ? "" : " hidden") + ">" +
+          '<ul class="bullets">' + tab.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>";
+      }).join("");
+    var tabs = $$(".tab", tabsEl), panels = $$(".tab-panel", tabsEl);
+    function selectTab(i, focus) {
+      tabs.forEach(function (tb, j) {
+        var on = i === j;
+        tb.setAttribute("aria-selected", on);
+        if (on) tb.removeAttribute("tabindex"); else tb.setAttribute("tabindex", "-1");
+        panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (tb, i) {
+      tb.addEventListener("click", function () { selectTab(i); });
+      tb.addEventListener("keydown", function (e) {
+        var n = tabs.length, k = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") k = (i + 1) % n;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") k = (i - 1 + n) % n;
+        else if (e.key === "Home") k = 0;
+        else if (e.key === "End") k = n - 1;
+        if (k !== null) { e.preventDefault(); selectTab(k, true); }
+      });
+    });
+  }
+
+  /* ---------- ROI calculator ---------- */
+  var roi = C.roi;
+  if (roi && $("#roi-form")) {
+    var FIELDS = [
+      { key: "cost", max: 10000000, step: 500 },
+      { key: "attendees", max: 100000, step: 1 },
+      { key: "targetPct", max: 100, step: 1 },
+      { key: "oppPct", max: 100, step: 1 },
+      { key: "oppValue", max: 10000000, step: 1000 }
+    ];
+    var METRICS = [
+      { key: "pipeline", fmt: eur },
+      { key: "pipelinePerEur", fmt: function (v) { return eur(v, 2); } },
+      { key: "costPerOpp", fmt: eur, lowerIsBetter: true }
+    ];
+    var metric = "pipeline";
+    var nf = function (v, d) { return v.toLocaleString("en-GB", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); };
+    function eur(v, d) { return isFinite(v) ? "€" + nf(v, d) : "–"; }
+    function calc(f) {
+      var target = f.attendees * f.targetPct / 100;
+      var opps = target * f.oppPct / 100;
+      var pipeline = opps * f.oppValue;
+      return {
+        targetAttendees: target,
+        opps: opps,
+        pipeline: pipeline,
+        pipelinePerEur: f.cost > 0 ? pipeline / f.cost : NaN,
+        costPerOpp: opps > 0 ? f.cost / opps : NaN
+      };
+    }
+    var state = [];
+    function resetState() { state = roi.formats.map(function (f) { var o = {}; for (var k in f) o[k] = f[k]; return o; }); }
+    resetState();
+    var form = $("#roi-form");
+    function renderForm() {
+      form.innerHTML = state.map(function (f, i) {
+        return '<fieldset class="roi-card"><legend>' + esc(f.name) + "</legend>" +
+          FIELDS.map(function (fd) {
+            var id = "roi-" + i + "-" + fd.key;
+            return '<div class="roi-field"><label for="' + id + '">' + esc(roi.inputs[fd.key]) + "</label>" +
+              '<input id="' + id + '" type="number" inputmode="decimal" min="0" max="' + fd.max + '" step="' + fd.step + '" value="' + f[fd.key] + '" data-i="' + i + '" data-k="' + fd.key + '"></div>';
+          }).join("") +
+          '<dl class="roi-out" id="roi-out-' + i + '"></dl></fieldset>';
+      }).join("");
+    }
+    function renderOutputs() {
+      var results = state.map(calc);
+      results.forEach(function (r, i) {
+        $("#roi-out-" + i).innerHTML =
+          "<div><dt>" + esc(roi.outputs.targetAttendees) + "</dt><dd>" + nf(r.targetAttendees, 1) + "</dd></div>" +
+          "<div><dt>" + esc(roi.outputs.opps) + "</dt><dd>" + nf(r.opps, 1) + "</dd></div>" +
+          '<div class="roi-key"><dt>' + esc(roi.outputs.pipeline) + "</dt><dd>" + eur(r.pipeline) + "</dd></div>" +
+          "<div><dt>" + esc(roi.outputs.pipelinePerEur) + "</dt><dd>" + eur(r.pipelinePerEur, 2) + "</dd></div>" +
+          "<div><dt>" + esc(roi.outputs.costPerOpp) + "</dt><dd>" + eur(r.costPerOpp) + "</dd></div>";
+      });
+      var m = METRICS.filter(function (x) { return x.key === metric; })[0];
+      var vals = results.map(function (r) { return isFinite(r[metric]) ? r[metric] : 0; });
+      var max = Math.max.apply(null, vals) || 1;
+      var best = m.lowerIsBetter
+        ? Math.min.apply(null, vals.filter(function (v) { return v > 0; }))
+        : max;
+      $("#roi-chart").innerHTML = '<p class="sr-only">' + esc(roi.outputs[metric]) + "</p>" +
+        '<ul class="bars">' + results.map(function (r, i) {
+          var v = vals[i], w = Math.max(0, Math.min(100, v / max * 100));
+          return '<li class="bar-row' + (v > 0 && v === best ? " best" : "") + '">' +
+            '<span class="bar-label">' + esc(state[i].name) + "</span>" +
+            '<span class="bar-track"><span class="bar-fill" style="width:' + w.toFixed(1) + '%"></span></span>' +
+            '<span class="bar-value">' + m.fmt(r[metric]) + "</span></li>";
+        }).join("") + "</ul>";
+    }
+    $("#roi-banner").textContent = roi.banner;
+    $("#roi-intro").textContent = roi.intro;
+    $("#roi-chart-title").textContent = roi.chartTitle;
+    $("#roi-metric-label").textContent = roi.chartMetricLabel;
+    $("#roi-reset").textContent = roi.reset;
+    var metricWrap = $("#roi-metric-buttons");
+    metricWrap.innerHTML = METRICS.map(function (m) {
+      return '<button type="button" class="chip" data-metric="' + m.key + '" aria-pressed="' + (m.key === metric) + '">' + esc(roi.outputs[m.key]) + "</button>";
+    }).join("");
+    metricWrap.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-metric]");
+      if (!b) return;
+      metric = b.getAttribute("data-metric");
+      $$("[data-metric]", metricWrap).forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      renderOutputs();
+    });
+    form.addEventListener("input", function (e) {
+      var inp = e.target;
+      if (!inp.hasAttribute("data-k")) return;
+      var v = parseFloat(inp.value);
+      var max = parseFloat(inp.max);
+      if (!isFinite(v) || v < 0) v = 0;
+      if (v > max) v = max;
+      state[+inp.getAttribute("data-i")][inp.getAttribute("data-k")] = v;
+      renderOutputs();
+    });
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    $("#roi-reset").addEventListener("click", function () { resetState(); renderForm(); renderOutputs(); });
+    renderForm();
+    renderOutputs();
+  }
+
+  /* ---------- Ask about Lucia ---------- */
+  var ask = C.ask;
+  if (ask && $("#ask-chips")) {
+    $("#ask-intro").textContent = ask.intro;
+    var chipsEl = $("#ask-chips"), answerEl = $("#ask-answer");
+    chipsEl.innerHTML = ask.questions.map(function (q, i) {
+      return '<button type="button" class="chip ask-chip" data-q="' + i + '" aria-pressed="false" aria-controls="ask-answer">' + esc(q.q) + "</button>";
+    }).join("");
+    chipsEl.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-q]");
+      if (!b) return;
+      var q = ask.questions[+b.getAttribute("data-q")];
+      $$("[data-q]", chipsEl).forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      answerEl.hidden = false;
+      answerEl.innerHTML =
+        '<p class="ask-q">' + esc(q.q) + (q.draft ? ' <span class="draft-badge">' + esc(t("draft", "Draft")) + "</span>" : "") + "</p>" +
+        '<p class="ask-a">' + esc(q.a) + "</p>" +
+        (q.link ? '<p><a class="text-link" href="' + esc(q.link.href) + '">' + esc(q.link.label) + " →</a></p>" : "");
+      answerEl.classList.remove("flash"); void answerEl.offsetWidth; answerEl.classList.add("flash");
+    });
+  }
+
   /* ---------- Jump to a section or role ---------- */
   function jumpTo(id) {
     var target = document.getElementById(id);
@@ -280,7 +442,8 @@
   $("#section-nav").setAttribute("aria-label", t("navLabel", "Sections"));
   navList.innerHTML = navSections.map(function (s) {
     var h = $("h2", s);
-    return '<li><a href="#' + s.id + '">' + esc(h ? h.textContent : s.id) + "</a></li>";
+    var label = (C.navLabels && C.navLabels[s.id]) || (h ? h.textContent : s.id);
+    return '<li><a href="#' + s.id + '">' + esc(label) + "</a></li>";
   }).join("");
   var navLinks = $$("a", navList);
   function setCurrent(id) {
