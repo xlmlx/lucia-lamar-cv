@@ -1,0 +1,33 @@
+/* One-page A4 print version of the CV */
+@page { size: A4; margin: 0; }
+html, body { background: #fff !important; font-size: 7.5pt; line-height: 1.22; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none !important; transition: none !important; animation: none !important; }
+.skip-link, .actions, .site-footer, .no-print, noscript { display: none !important; }
+.page { display: grid !important; grid-template-columns: 57mm 1fr !important; height: 297mm; overflow: hidden; }
+.sidebar { position: static !important; height: auto !important; overflow: visible !important; padding: 9mm 5mm !important; background: #111 !important; color: #fff !important; }
+.sidebar a { color: #fff !important; text-decoration: none; }
+.photo img { width: 34mm !important; height: 34mm !important; }
+.sidebar-name { display: none !important; }
+.sidebar-tagline { font-size: 8pt; }
+.side-section { margin-top: 5mm !important; max-width: none !important; }
+.side-heading { font-size: 10pt; margin-bottom: 2mm; }
+.profile-text, .contact-list, .side-list, .skill-group, .skill-group h3 { font-size: 7.8pt !important; }
+.contact-list, .side-list { display: block !important; }
+.contact-list li { margin-bottom: 1.2mm !important; }
+.contact-list svg { width: 3.2mm; height: 3.2mm; }
+.skill-group { margin-bottom: 1.6mm; }
+.skill-group p { line-height: 1.35; }
+.main { padding: 7mm 8mm 4mm 6mm !important; max-width: none !important; }
+.main-header .name { display: block !important; font-size: 26pt !important; line-height: 1 !important; }
+.cv-section { margin-top: 3mm !important; }
+.section-heading { font-size: 12.5pt; margin-bottom: 2.5mm; padding-bottom: 1mm; }
+.role, .edu { grid-template-columns: 24mm 1fr !important; gap: 0 4mm !important; margin-bottom: 1.8mm !important; break-inside: avoid; }
+.role-meta { display: block !important; text-align: right !important; font-size: 7.6pt !important; color: #1a1a1a !important; order: 0 !important; }
+.role-meta span { display: block !important; }
+.role-meta span + span::before { content: none !important; }
+.role-body { display: block !important; }
+.role-title { font-size: 8.5pt !important; line-height: 1.25 !important; }
+.role-company { font-size: 7.9pt !important; margin: 0 0 0.8mm !important; }
+.bullets { padding-left: 4mm; }
+.bullets li { margin-bottom: 0.15mm; }
+a[href]::after { content: none !important; }
