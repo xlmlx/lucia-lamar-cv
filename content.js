@@ -56,7 +56,6 @@ window.CV_CONTENT = {
       skillsHeading: "Skills & Platforms",
       langLabel: "Language",
       draftNotice: "",
-      glossaryTitle: "Glossary of abbreviations",
       questionsLabel: "Questions",
       closeSearch: "Close search",
       results: "Results"
@@ -214,33 +213,33 @@ window.CV_CONTENT = {
     // "Ask about Lucia" quick answers. Only facts from the CV.
     // Set draft: false once you have edited an answer marked as draft.
     ask: {
-      intro: "Pick a question. The answers are quoted from my cover letter.",
+      intro: "Pick one of Cognition’s team values. The answers are quoted from my cover letter.",
       questions: [
         {
-          q: "What has she built from scratch?",
+          q: "It’s fun being on the Avengers",
+          a: "I have rarely been someone who stays neatly inside a job description. Early in my career, at a post-production studio, a project was falling behind schedule. I had no roto-scoping experience, but I learned on the spot and spent the next several nights helping the animators so we could meet the deadline. At Microsoft, when a colleague became ill just before an event, I flew to another city at short notice, on a Sunday and a public holiday, to make sure it went ahead. Those situations were not in the job description. The work simply needed to get done."
+        },
+        {
+          q: "Go for it all",
           a: "As the first and only marketing hire in EMEA, I helped establish the company’s presence in the region from the ground up. That meant much more than campaigns: setting up the office, sourcing furniture and coordinating the space, organizing demo equipment shipments and customs paperwork for trade shows, building relationships with suppliers, industry associations and partners, and creating the marketing infrastructure needed to support a growing business. I enjoy that early-stage environment where there is no established playbook yet and the opportunity is to build one.",
           link: { href: "#role-velo3d", label: "See the Velo3D role" }
         },
         {
-          q: "Does she stay inside her job description?",
-          a: "I have rarely been someone who stays neatly inside a job description. Early in my career, at a post-production studio, a project was falling behind schedule. I had no roto-scoping experience, but I learned on the spot and spent the next several nights helping the animators so we could meet the deadline. At Microsoft, when a colleague became ill just before an event, I flew to another city at short notice, on a Sunday and a public holiday, to make sure it went ahead. Those situations were not in the job description. The work simply needed to get done."
+          q: "Correctness over comfort",
+          a: "I am not a software developer, and I would not present myself as one. But I am curious about the technology and comfortable learning by doing. I have used GitHub, Claude, and agentic AI tools to build internal marketing landing pages and small practical projects that I would previously have needed specialist support to deliver. That hands-on curiosity is part of what attracts me to Cognition and to the possibilities of AI-assisted engineering."
         },
         {
-          q: "How does she fix broken processes?",
+          q: "Everyone is GTM",
+          a: "The line that everyone at Cognition is GTM captures how I have approached my work throughout my career. I understand that effective field marketing is not simply choosing events and generating leads. It is earning the attention and trust of the right customers, working alongside Sales and partners, removing obstacles, and following through until the work creates value. I am comfortable doing the planning and measurement, but equally comfortable handling the practical details that make execution possible."
+        },
+        {
+          q: "Just do things",
           a: "I brought the same operational mindset to Novalnet. I joined in customer support and was quickly moved into Business Operations after identifying where unclear ownership and missing processes were causing leads and customer handovers to fall through the cracks. I mapped and introduced more consistent workflows, trained teams, and helped replace established habits with processes that made the business operate more reliably. I find that kind of work motivating: spotting friction, creating structure, and helping people do their jobs better.",
           link: { href: "#role-novalnet", label: "See the Novalnet role" }
         },
         {
-          q: "How does she use AI?",
-          a: "I am not a software developer, and I would not present myself as one. But I am curious about the technology and comfortable learning by doing. I have used GitHub, Claude, and agentic AI tools to build internal marketing landing pages and small practical projects that I would previously have needed specialist support to deliver. That hands-on curiosity is part of what attracts me to Cognition and to the possibilities of AI-assisted engineering."
-        },
-        {
-          q: "How does she see field marketing?",
-          a: "I understand that effective field marketing is not simply choosing events and generating leads. It is earning the attention and trust of the right customers, working alongside Sales and partners, removing obstacles, and following through until the work creates value. I am comfortable doing the planning and measurement, but equally comfortable handling the practical details that make execution possible."
-        },
-        {
-          q: "Why Cognition?",
-          a: "What appeals to me about Cognition is the combination of ambition, customer focus, and a willingness to operate beyond traditional boundaries. The line that everyone at Cognition is GTM captures how I have approached my work throughout my career. I would bring an international perspective shaped by US-headquartered technology companies and the realities of building business across DACH and wider EMEA, along with a strong bias toward action. I am looking for a team where initiative matters more than rigid job boundaries, where people take responsibility for outcomes, and where the question is not only what the role requires, but what the business and its customers need next.",
+          q: "Every second counts",
+          a: "I would bring an international perspective shaped by US-headquartered technology companies and the realities of building business across DACH and wider EMEA, along with a strong bias toward action. I am looking for a team where initiative matters more than rigid job boundaries, where people take responsibility for outcomes, and where the question is not only what the role requires, but what the business and its customers need next. From what you shared about Cognition, that sounds like an environment in which I could make a meaningful contribution.",
           link: { href: "#letter", label: "Read the full cover letter" }
         }
       ]
@@ -261,20 +260,6 @@ window.CV_CONTENT = {
       "Lucia Lamar"
     ],
 
-    // Abbreviations explained in tooltips (hover, tap, or Tab to them).
-    glossary: {
-      GTM: "Go-to-market: how a company brings a product to customers (target segments, channels, messaging, and sales approach).",
-      ABM: "Account-based marketing: marketing focused on a defined list of target companies, planned together with Sales.",
-      MDF: "Market development funds: budget a technology vendor gives partners for joint marketing activities.",
-      MQL: "Marketing-qualified lead: a contact who meets Marketing's criteria to be passed to Sales.",
-      SQL: "Sales-qualified lead: a lead that Sales has reviewed and accepted as worth pursuing.",
-      RSI: "Regional system integrator: a consulting partner that implements technology for customers in a specific region.",
-      SA: "Solutions architect: a technical expert who designs how a product fits a customer's environment.",
-      QBR: "Quarterly business review: a regular meeting to review results and plan the next quarter.",
-      ICP: "Ideal customer profile: a description of the companies most likely to buy and succeed with a product.",
-      ROI: "Return on investment: the value gained compared with the money spent."
-    },
-
     // "Built with Devin" section. Only things that actually happened.
     // Paste your Devin session link between the quotes after url: "".
     devin: {
@@ -289,14 +274,7 @@ window.CV_CONTENT = {
         { label: "Devin session", url: "" },
         { label: "GitHub repository", url: "https://github.com/xlmlx/lucia-lamar-cv" }
       ],
-      linkPlaceholder: "link coming soon",
-      learnedTitle: "What I learned",
-      learnedDraft: true, // change to false after you have edited the three bullets
-      learned: [
-        "Clear, specific instructions in plain English matter more than technical knowledge.",
-        "Reviewing small steps with screenshots let me give feedback without reading code.",
-        "Decisions about privacy, such as what to show and what to hide, are best made up front."
-      ]
+      linkPlaceholder: "link coming soon"
     },
 
     education: [
@@ -360,7 +338,6 @@ window.CV_CONTENT = {
       skillsHeading: "Kompetenzen & Plattformen",
       langLabel: "Sprache",
       draftNotice: "Entwurf: Die deutsche Fassung ist noch nicht von Lucia geprüft.",
-      glossaryTitle: "Glossar der Abkürzungen",
       questionsLabel: "Fragen",
       closeSearch: "Suche schließen",
       results: "Ergebnisse"
@@ -480,28 +457,15 @@ window.CV_CONTENT = {
     ],
 
     ask: {
-      intro: "Wählen Sie eine Frage. Die Antworten sind Zitate aus meinem Anschreiben (auf Englisch).",
+      intro: "Wählen Sie einen der Team-Werte von Cognition. Die Antworten sind Zitate aus meinem Anschreiben (auf Englisch).",
       questions: [
-        { q: "Was hat sie von Grund auf aufgebaut?", link: { label: "Zur Position bei Velo3D" } },
-        { q: "Bleibt sie innerhalb ihrer Stellenbeschreibung?" },
-        { q: "Wie behebt sie fehlende Prozesse?", link: { label: "Zur Position bei Novalnet" } },
-        { q: "Wie nutzt sie KI?" },
-        { q: "Wie versteht sie Field Marketing?" },
-        { q: "Warum Cognition?", link: { label: "Zum vollständigen Anschreiben" } }
+        { q: "It’s fun being on the Avengers" },
+        { q: "Go for it all", link: { label: "Zur Position bei Velo3D" } },
+        { q: "Correctness over comfort" },
+        { q: "Everyone is GTM" },
+        { q: "Just do things", link: { label: "Zur Position bei Novalnet" } },
+        { q: "Every second counts", link: { label: "Zum vollständigen Anschreiben" } }
       ]
-    },
-
-    glossary: {
-      GTM: "Go-to-Market: wie ein Unternehmen ein Produkt zu seinen Kunden bringt (Zielsegmente, Kanäle, Botschaften und Vertriebsansatz).",
-      ABM: "Account-based Marketing: Marketing für eine festgelegte Liste von Zielunternehmen, gemeinsam mit dem Vertrieb geplant.",
-      MDF: "Market Development Funds: Budget, das ein Technologieanbieter Partnern für gemeinsame Marketingaktivitäten bereitstellt.",
-      MQL: "Marketing Qualified Lead: ein Kontakt, der die Kriterien des Marketings für die Übergabe an den Vertrieb erfüllt.",
-      SQL: "Sales Qualified Lead: ein Lead, den der Vertrieb geprüft und als verfolgenswert akzeptiert hat.",
-      RSI: "Regional System Integrator: ein Beratungspartner, der Technologie für Kunden in einer bestimmten Region implementiert.",
-      SA: "Solutions Architect: technische Fachperson, die plant, wie ein Produkt in die Umgebung eines Kunden passt.",
-      QBR: "Quarterly Business Review: regelmäßiges Meeting, um Ergebnisse zu prüfen und das nächste Quartal zu planen.",
-      ICP: "Ideal Customer Profile: Beschreibung der Unternehmen, die ein Produkt am ehesten kaufen und damit erfolgreich sind.",
-      ROI: "Return on Investment: der erzielte Nutzen im Verhältnis zu den eingesetzten Mitteln."
     },
 
     devin: {
@@ -516,13 +480,7 @@ window.CV_CONTENT = {
         { label: "Devin-Sitzung" },
         { label: "GitHub-Repository" }
       ],
-      linkPlaceholder: "Link folgt",
-      learnedTitle: "Was ich gelernt habe",
-      learned: [
-        "Klare, konkrete Anweisungen in einfacher Sprache sind wichtiger als technisches Wissen.",
-        "Durch kleine Schritte mit Screenshots konnte ich Feedback geben, ohne Code zu lesen.",
-        "Datenschutzentscheidungen – was gezeigt und was verborgen wird – trifft man am besten gleich zu Beginn."
-      ]
+      linkPlaceholder: "Link folgt"
     }
   }
 };
