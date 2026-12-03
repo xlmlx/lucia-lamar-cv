@@ -195,8 +195,7 @@
           '<span class="role-title-text">' + esc(r.title) + "</span>" +
           '<span class="chevron">' + icon("chevron") + "</span>" +
         "</button></h3>" +
-        '<p class="role-company">' + esc(r.company) + " | " + esc(r.industry) +
-          '<span class="role-count" aria-hidden="true">· ' + r.bullets.length + " " + esc(t("highlights", "highlights")) + "</span></p>" +
+        '<p class="role-company">' + esc(r.company) + " | " + esc(r.industry) + "</p>" +
         '<div class="role-panel" id="panel-' + esc(r.id) + '"><div class="role-panel-inner">' +
           '<ul class="bullets">' + r.bullets.map(function (b) {
             return '<li data-tags="' + esc((b.tags || []).join(" ")) + '">' + terms(b.text) + "</li>";
@@ -472,6 +471,11 @@
       (dv.learnedDraft ? ' <span class="draft-badge">' + esc(t("draft", "Draft")) + "</span>" : "");
     $("#devin-learned").innerHTML = dv.learned.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
   }
+
+  /* ---------- Cover letter ---------- */
+  if (C.letter && $("#letter-body")) {
+    $("#letter-body").innerHTML = C.letter.map(function (p) { return "<p>" + terms(p) + "</p>"; }).join("");
+  } else if ($("#letter")) $("#letter").remove();
 
   /* ---------- Glossary list (footer) ---------- */
   if (GLOSSARY && $("#glossary-list")) {

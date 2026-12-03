@@ -28,6 +28,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/gelasio-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/carlito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/carlito-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/print.css" media="print">
 </head>
@@ -43,7 +44,6 @@
 
       <div class="sidebar-intro">
         <p class="sidebar-name" aria-hidden="true">Lucia M. Lamar</p>
-        <p class="sidebar-tagline" data-field="tagline"></p>
       </div>
 
       <section class="side-section" aria-labelledby="h-profile">
@@ -79,7 +79,7 @@
 
       <nav class="section-nav" id="section-nav" aria-label="Sections">
         <ul id="section-nav-list"></ul>
-        <button type="button" class="search-btn" id="open-palette" aria-haspopup="dialog">
+        <button type="button" class="search-btn" id="open-palette" aria-haspopup="dialog" aria-label="Search" data-ui-label="search">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3a7 7 0 0 1 5.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
           <span class="search-label">Search</span>
           <kbd class="kbd" id="search-kbd">Ctrl K</kbd>
@@ -110,6 +110,11 @@
       <section class="cv-section" id="education" data-nav aria-labelledby="h-education">
         <h2 id="h-education" class="section-heading" data-section-title="education">Education</h2>
         <div id="education-list"></div>
+      </section>
+
+      <section class="cv-section extra" id="letter" data-nav aria-labelledby="h-letter">
+        <h2 id="h-letter" class="section-heading" data-section-title="letter">Cover letter</h2>
+        <div class="letter" id="letter-body"></div>
       </section>
 
       <section class="cv-section extra" id="plan" data-nav aria-labelledby="h-plan">
@@ -157,7 +162,6 @@
           <summary data-ui="glossaryTitle">Glossary of abbreviations</summary>
           <dl id="glossary-list"></dl>
         </details>
-        <p data-ui="footer">No cookies, no tracking, no third-party scripts.</p>
       </footer>
     </main>
   </div>

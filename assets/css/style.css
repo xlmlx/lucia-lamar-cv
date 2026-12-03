@@ -43,8 +43,6 @@ button { font: inherit; }
 .sidebar {
   background: var(--black); color: var(--white);
   padding: 40px 28px 48px;
-  position: sticky; top: 0; height: 100vh; overflow-y: auto;
-  scrollbar-width: thin; scrollbar-color: #444 var(--black);
 }
 .sidebar a { color: var(--white); }
 .sidebar a:hover { color: var(--accent-on-dark); }
@@ -56,7 +54,6 @@ button { font: inherit; }
 }
 .sidebar-intro { text-align: center; margin-top: 18px; }
 .sidebar-name { display: none; }
-.sidebar-tagline { margin: 0; font-size: 15px; letter-spacing: .04em; color: #e6e6e6; }
 
 .side-section { margin-top: 34px; }
 .side-heading { margin: 0 0 14px; text-align: center; font-family: var(--sans); font-weight: 700; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; }
@@ -80,7 +77,7 @@ button { font: inherit; }
   font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: .01em;
   text-transform: uppercase; color: var(--black);
 }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; min-height: 44px; }
 
 .cv-section { margin-top: 40px; }
 .section-heading {
@@ -91,7 +88,7 @@ button { font: inherit; }
 }
 
 .role, .edu { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 0 22px; margin-bottom: 26px; }
-.role-meta { text-align: right; font-size: 14.5px; color: var(--text); padding-top: 3px; }
+.role-meta { text-align: right; font-size: 14.5px; color: var(--text); margin: 0; padding-top: 1px; }
 .role-meta span { display: block; }
 .role-title { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--black); }
 .role-company { margin: 2px 0 8px; font-size: 17px; font-weight: 700; color: var(--gray); }
@@ -122,7 +119,6 @@ button { font: inherit; }
   .sidebar { position: static; height: auto; overflow: visible; padding: 32px 22px 28px; }
   .photo img { width: 140px; height: 140px; }
   .sidebar-name { display: block; margin: 0; font-family: var(--serif); font-weight: 700; font-size: 30px; letter-spacing: .02em; text-transform: uppercase; }
-  .sidebar-tagline { margin-top: 4px; }
   .side-section { max-width: 640px; margin-left: auto; margin-right: auto; margin-top: 26px; }
   .contact-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
   .contact-list li { margin-bottom: 0; }
@@ -143,6 +139,7 @@ button { font: inherit; }
   .role-title { order: 1; }
   .role-company { order: 3; }
   .bullets { order: 4; }
+  .actions { min-height: 120px; }
   .actions .btn { flex: 1 1 calc(50% - 10px); justify-content: center; }
 }
 
@@ -223,6 +220,10 @@ button { font: inherit; }
   .tab-panel { padding: 12px 14px 4px; }
 }
 
+.letter { max-width: 72ch; }
+.letter p { margin: 0 0 14px; }
+.letter p:nth-last-child(-n+2) { margin-bottom: 2px; }
+
 /* ---------- Step 4: glossary, Built with Devin, language ---------- */
 .role.settled .role-panel-inner { overflow: visible; }
 .term { position: relative; display: inline; }
@@ -261,7 +262,7 @@ button { font: inherit; }
 .link-placeholder { color: var(--gray); font-style: italic; }
 #devin-learned-title { margin-bottom: 6px; }
 
-.lang-switch { display: inline-flex; border: 1px solid var(--gray-light); border-radius: 999px; overflow: hidden; margin-left: auto; }
+.lang-switch { display: inline-flex; min-height: 38px; min-width: 90px; border: 1px solid var(--gray-light); border-radius: 999px; overflow: hidden; margin-left: auto; }
 .lang-switch a { display: inline-grid; place-items: center; min-width: 44px; min-height: 36px; padding: 0 10px; font-weight: 700; font-size: 14px; color: var(--text); text-decoration: none; }
 .lang-switch a:hover { color: var(--accent); }
 .lang-switch a[aria-current="true"] { background: var(--text); color: var(--white); }
@@ -291,7 +292,7 @@ button { font: inherit; }
   background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--gray-light);
   backdrop-filter: saturate(1.2) blur(6px);
 }
-.section-nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+.section-nav ul { min-height: 40px; display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
 .section-nav ul::-webkit-scrollbar { display: none; }
 .section-nav a {
   display: block; white-space: nowrap; padding: 8px 10px; border-radius: var(--radius);

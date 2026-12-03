@@ -27,9 +27,9 @@ You never need to "redeploy" by hand. Saving (committing) a change to the `main`
 2. Click the **pencil icon** (top right of the file) to edit.
 3. Change only the text **between quotation marks**, for example:
    ```js
-   tagline: "B2B field marketer, Munich",
+   name: "Lucia M. Lamar",
    ```
-4. Scroll down, write a short note (for example "Update tagline"), and click **Commit changes**.
+4. Scroll down, write a short note (for example "Update name"), and click **Commit changes**.
 
 **Rules that keep the site working:**
 - Keep the quotation marks `"…"`, the commas at line ends, and the brackets `[ ]` `{ }`.
@@ -45,14 +45,15 @@ You never need to "redeploy" by hand. Saving (committing) a change to the `main`
 | Skill filter buttons | `skillFilters` |
 | Day-one plan tabs and the note above them | `plan` |
 | ROI calculator example numbers and labels | `roi` (change the numbers under `formats`) |
-| "Ask about Lucia" questions and answers | `ask` |
+| "Ask about Lucia" questions and answers (quoted from the cover letter) | `ask` |
+| Cover letter section (one line per paragraph) | `letter` |
 | Short names in the top menu | `navLabels` |
 | Abbreviation explanations (dotted underline, e.g. ABM) | `glossary` |
 | "Built with Devin" text, four steps, and links | `devin` |
 | "What I learned" bullets | `devin` → `learned` |
 | German version (all of it) | `de`, at the bottom of the file |
 
-**Your "Why Cognition?" answer is a placeholder.** In `ask`, find `q: "Why Cognition?"`, rewrite the text after `a:`, then change `draft: true` to `draft: false` to remove the yellow "Draft" label.
+**"Ask about Lucia" answers are exact sentences from your cover letter.** If you change the letter in `letter`, update the matching answers in `ask` too. To hide the cover letter section, delete the whole `letter: [ … ],` block.
 
 **Abbreviations (glossary).** Any abbreviation listed under `glossary` (GTM, ABM, MDF, MQL, SQL, RSI, SA, QBR, ICP, ROI) automatically gets a dotted underline wherever it appears in your experience bullets, plan, and answers. Hovering, tapping, or tabbing to it shows the explanation; the full list is at the bottom of the page. To change an explanation, edit its text.
 
