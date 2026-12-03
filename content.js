@@ -24,6 +24,61 @@ window.CV_CONTENT = {
     },
     cvPdf: "assets/docs/Lucia_Lamar_CV.pdf",
 
+    // Labels for buttons, menus, and messages on the page.
+    ui: {
+      skipLink: "Skip to main content",
+      downloadCv: "Download CV (PDF)",
+      copyLink: "Copy link",
+      linkCopied: "Link copied",
+      copyFailed: "Copy failed",
+      emailMe: "Email me",
+      linkedin: "LinkedIn",
+      navLabel: "Sections",
+      search: "Search",
+      searchTitle: "Jump to a section or role",
+      searchPlaceholder: "Type to search sections and roles…",
+      searchHint: "Use ↑ ↓ to move, Enter to open, Esc to close",
+      noResults: "No matches",
+      groupSections: "Sections",
+      groupRoles: "Roles",
+      expandAll: "Expand all",
+      collapseAll: "Collapse all",
+      filterLabel: "Highlight by skill:",
+      clearFilter: "Clear",
+      filterStatus: "{n} matching bullets highlighted",
+      filterNone: "Filter cleared",
+      seeRole: "See role",
+      footer: "No cookies, no tracking, no third-party scripts."
+    },
+
+    // Section names (used for headings, the menu, and search).
+    sections: {
+      numbers: "Key numbers",
+      experience: "Experience",
+      education: "Education"
+    },
+
+    // Animated numbers. "role" must match an experience "id" below.
+    keyNumbers: [
+      { value: 3.5, decimals: 1, prefix: "", suffix: "x", label: "Marketing-generated pipeline growth", role: "velo3d" },
+      { value: 40, decimals: 0, prefix: "~", suffix: "%", label: "Marketing contribution to revenue, up from 0%", role: "velo3d" },
+      { value: 30, decimals: 0, prefix: "~", suffix: "", label: "Events per year across EMEA", role: "velo3d" },
+      { value: 200, decimals: 0, prefix: "", suffix: "", label: "Attendees at Experience Live Munich", role: "qualtrics" },
+      { value: 1000, decimals: 0, prefix: "", suffix: "+", label: "SQLs from one six-month campaign", role: "google" },
+      { value: 1, decimals: 0, prefix: "$", suffix: "M+", label: "Budget co-managed", role: "qualtrics" }
+    ],
+
+    // Skill filter buttons. "tag" must match the tags used on bullets.
+    skillFilters: [
+      { tag: "field", label: "Field Marketing" },
+      { tag: "partner", label: "Partner Marketing and Co-selling" },
+      { tag: "abm", label: "ABM" },
+      { tag: "exec", label: "Executive Programs" },
+      { tag: "events", label: "Events" },
+      { tag: "pipeline", label: "Pipeline and Analytics" },
+      { tag: "ai", label: "AI" }
+    ],
+
     profile:
       "International B2B technology marketer with over a decade of experience across the USA and EMEA, bridging American business culture with diverse European markets, customers, and partners. Built regional market presence from the ground up, translating sales priorities into integrated programs that generate pipeline and revenue. Combines field, partner, and account-based marketing with executive engagement, commercial analytics, and budget ownership. Experienced in deep tech and enterprise technology, with practical exposure to AI tools. Fluent in German; native in English and Spanish.",
 

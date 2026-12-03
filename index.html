@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="assets/css/print.css" media="print">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main" data-ui="skipLink">Skip to main content</a>
 
   <div class="page">
     <aside class="sidebar" aria-label="Profile and contact">
@@ -62,8 +62,10 @@
       </section>
 
       <section class="side-section" aria-labelledby="h-skills">
-        <h2 id="h-skills" class="side-heading">Skills &amp; Platforms</h2>
-        <div id="skills-list"></div>
+        <details class="side-details" id="skills-details" open>
+          <summary><h2 id="h-skills" class="side-heading">Skills &amp; Platforms</h2></summary>
+          <div id="skills-list"></div>
+        </details>
       </section>
     </aside>
 
@@ -73,21 +75,59 @@
         <div class="actions" id="actions"></div>
       </header>
 
-      <section class="cv-section" id="experience" aria-labelledby="h-experience">
-        <h2 id="h-experience" class="section-heading">Experience</h2>
+      <nav class="section-nav" id="section-nav" aria-label="Sections">
+        <ul id="section-nav-list"></ul>
+        <button type="button" class="search-btn" id="open-palette" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3a7 7 0 0 1 5.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+          <span class="search-label">Search</span>
+          <kbd class="kbd" id="search-kbd">Ctrl K</kbd>
+        </button>
+      </nav>
+
+      <section class="cv-section" id="numbers" data-nav aria-labelledby="h-numbers">
+        <h2 id="h-numbers" class="section-heading" data-section-title="numbers">Key numbers</h2>
+        <ul class="numbers" id="numbers-list"></ul>
+      </section>
+
+      <section class="cv-section" id="experience" data-nav aria-labelledby="h-experience">
+        <div class="section-head-row">
+          <h2 id="h-experience" class="section-heading" data-section-title="experience">Experience</h2>
+        </div>
+        <div class="exp-tools">
+          <div class="filter" role="group" aria-labelledby="filter-label">
+            <span class="filter-label" id="filter-label">Highlight by skill:</span>
+            <div class="filter-tags" id="filter-tags"></div>
+            <button type="button" class="chip chip-clear" id="filter-clear" hidden>Clear</button>
+          </div>
+          <button type="button" class="link-btn" id="expand-all" aria-pressed="false">Expand all</button>
+        </div>
+        <p class="visually-hidden" role="status" aria-live="polite" id="filter-status"></p>
         <div id="experience-list"></div>
       </section>
 
-      <section class="cv-section" id="education" aria-labelledby="h-education">
-        <h2 id="h-education" class="section-heading">Education</h2>
+      <section class="cv-section" id="education" data-nav aria-labelledby="h-education">
+        <h2 id="h-education" class="section-heading" data-section-title="education">Education</h2>
         <div id="education-list"></div>
       </section>
 
       <footer class="site-footer">
-        <p>No cookies, no tracking, no third-party scripts.</p>
+        <p data-ui="footer">No cookies, no tracking, no third-party scripts.</p>
       </footer>
     </main>
   </div>
+
+  <dialog class="palette" id="palette" aria-labelledby="palette-title">
+    <div class="palette-box">
+      <h2 class="visually-hidden" id="palette-title">Jump to a section or role</h2>
+      <div class="palette-input-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3a7 7 0 0 1 5.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+        <input type="text" id="palette-input" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type to search sections and roles…">
+        <button type="button" class="palette-close" id="palette-close" aria-label="Close search"><kbd class="kbd">Esc</kbd></button>
+      </div>
+      <ul class="palette-list" id="palette-list" role="listbox" aria-label="Results"></ul>
+      <p class="palette-hint" id="palette-hint">Use ↑ ↓ to move, Enter to open, Esc to close</p>
+    </div>
+  </dialog>
 
   <noscript><p class="noscript">This interactive CV needs JavaScript. You can also <a href="assets/docs/Lucia_Lamar_CV.pdf">download the PDF version</a>.</p></noscript>
 

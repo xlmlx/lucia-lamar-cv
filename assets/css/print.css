@@ -31,3 +31,11 @@ html, body { background: #fff !important; font-size: 7.5pt; line-height: 1.22; }
 .bullets { padding-left: 4mm; }
 .bullets li { margin-bottom: 0.15mm; }
 a[href]::after { content: none !important; }
+.section-nav, .exp-tools, #numbers, .chevron, .role-count, .palette { display: none !important; }
+.role-panel { display: block !important; }
+.role-panel-inner { visibility: visible !important; overflow: visible !important; }
+.role-toggle { display: block !important; }
+.filtering .bullets li, .bullets li { opacity: 1 !important; background: none !important; box-shadow: none !important; }
+.filtering .role .role-title-text, .filtering .role .role-company { opacity: 1 !important; }
+.role-company { margin-bottom: 0.8mm !important; }
+.side-details > summary::after { content: none !important; }
